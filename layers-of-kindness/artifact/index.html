@@ -1,0 +1,446 @@
+<title>Layers of Kindness</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Layout: one warm column of bands; stripes of the logo (red / orange / gold) reappear as section accents. */
+:root {
+  --red: #C8472D; --orange: #E2883A; --gold: #F2BE4A;
+  --navy: #1F2A44;
+  --bg: #FFFFFF; --band: #F7F1E8; --surface: #FFFFFF;
+  --fg: #26292F; --muted: #646872; --line: #E7DFD3;
+  --heading: #1F2A44; --gap: #FFFFFF; --on-accent: #FFFFFF;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #14182A; --band: #1B2036; --surface: #222842; --fg: #E9E6E0; --muted: #A7ABB8;
+  --line: #333A57; --heading: #F4EFE6; --navy: #E9E6E0; --gap: #14182A; --red: #E0603F; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #14182A; --band: #1B2036; --surface: #222842; --fg: #E9E6E0; --muted: #A7ABB8;
+  --line: #333A57; --heading: #F4EFE6; --navy: #E9E6E0; --gap: #14182A; --red: #E0603F; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+h1, h2, h3 { font-family: var(--display); color: var(--heading); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+a { color: var(--red); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.band { padding-block: 56px; }
+.band.tint { background: var(--band); }
+.stack { display: grid; gap: 16px; }
+.lead { font-size: 1.15rem; max-width: 62ch; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: var(--red); }
+
+/* Logo */
+.lk-red { fill: var(--red); } .lk-orange { fill: var(--orange); } .lk-gold { fill: var(--gold); }
+.lk-gap { fill: var(--gap); } .lk-flake { stroke: var(--navy); }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: var(--bg); border-bottom: 4px solid var(--gold); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand svg { width: 46px; height: 46px; flex: none; }
+.brand b { font-family: var(--display); font-size: 1.25rem; color: var(--heading); display: block; line-height: 1.1; }
+.brand small { font-size: .65rem; letter-spacing: .2em; color: var(--red); font-weight: 700; }
+nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+nav a { color: var(--heading); text-decoration: none; font-weight: 600; font-size: .95rem; }
+nav a:hover { color: var(--red); }
+
+.btn { display: inline-block; background: var(--red); color: var(--on-accent); border: 2px solid var(--red); border-radius: 999px;
+  padding: 11px 22px; font: 700 1rem var(--body); text-decoration: none; cursor: pointer; }
+.btn:hover { filter: brightness(.92); }
+.btn.ghost { background: transparent; color: var(--red); }
+.btn.small { padding: 6px 16px; font-size: .9rem; }
+.btn:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.counter { display: grid; gap: 4px; border-radius: 16px; overflow: hidden; }
+.counter div { padding: 22px; text-align: center; color: #fff; }
+.counter div:nth-child(1) { background: var(--red); }
+.counter div:nth-child(2) { background: var(--orange); }
+.counter div:nth-child(3) { background: var(--gold); color: #1F2A44; }
+.counter strong { display: block; font: 700 2.6rem/1 var(--display); font-variant-numeric: tabular-nums; }
+
+/* Grids */
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.step { display: grid; gap: 8px; }
+.step .n { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1F2A44; font-weight: 700; }
+.need { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--orange); border-radius: 12px; padding: 18px; display: grid; gap: 4px; }
+.stat { border: 2px dashed var(--orange); border-radius: 12px; padding: 20px; text-align: center; display: grid; gap: 6px; }
+.stat strong { font: 700 2.2rem/1 var(--display); color: var(--red); }
+.member { text-align: center; display: grid; gap: 4px; justify-items: center; }
+.avatar { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--heading); color: var(--bg); font: 700 1.5rem var(--display); }
+
+/* Donate form */
+.donate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; align-items: start; }
+form { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; gap: 16px; }
+label, legend { font-weight: 600; color: var(--heading); }
+.field { display: grid; gap: 6px; }
+input[type=text], input[type=number], textarea { font: inherit; color: var(--fg); background: var(--bg); padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; width: 100%; }
+fieldset { border: 2px solid var(--line); border-radius: 10px; margin: 0; padding: 12px; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 6px; }
+.check { display: flex; align-items: center; gap: 8px; font-weight: 400; color: var(--fg); }
+.errors { background: color-mix(in srgb, var(--red) 12%, transparent); border-left: 5px solid var(--red); padding: 10px 14px; border-radius: 8px; }
+.notice { border: 1px solid var(--line); background: var(--band); padding: 12px 14px; border-radius: 10px; font-size: .92rem; }
+.done { text-align: center; display: grid; gap: 12px; justify-items: center; }
+
+/* Notes: the personalized messages, styled like the card tucked into a coat */
+.notes { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.note { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px 16px 16px 16px; padding: 20px; display: grid; gap: 10px;
+  box-shadow: 0 6px 0 -3px var(--gold); }
+.note p { font: 600 1.1rem/1.45 var(--display); color: var(--heading); overflow-wrap: anywhere; }
+.note cite { font-style: normal; color: var(--red); font-weight: 700; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: var(--band); border: 1px solid var(--line); font-size: .78rem; padding: 1px 10px; border-radius: 999px; }
+.empty { border: 2px dashed var(--line); border-radius: 16px; padding: 28px; text-align: center; }
+
+ol.sources { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+footer { background: #1F2A44; color: #F4EFE6; text-align: center; }
+footer .wrap { padding-block: 32px; display: grid; gap: 4px; justify-items: center; }
+footer .muted { color: #B8BFD0; }
+
+@media (max-width: 760px) {
+  .hero, .donate { grid-template-columns: 1fr; }
+  .band { padding-block: 40px; }
+  nav { gap: 12px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="heart"><path d="M50 90 C 22 70, 4 52, 4 32 C 4 17, 15 7, 29 7 C 39 7, 46 13, 50 21 C 54 13, 61 7, 71 7 C 85 7, 96 17, 96 32 C 96 52, 78 70, 50 90 Z"/></clipPath>
+    <symbol id="mark" viewBox="0 0 120 120">
+      <g transform="translate(10 12)">
+        <g clip-path="url(#heart)">
+          <rect class="lk-red" x="0" y="7" width="100" height="28.2"/>
+          <rect class="lk-orange" x="0" y="34.7" width="100" height="28.2"/>
+          <rect class="lk-gold" x="0" y="62.3" width="100" height="28.2"/>
+          <rect class="lk-gap" x="0" y="33.1" width="100" height="3.2"/>
+          <rect class="lk-gap" x="0" y="60.7" width="100" height="3.2"/>
+        </g>
+      </g>
+      <g class="lk-flake" fill="none" stroke-width="2" stroke-linecap="round">
+        <line x1="96" y1="20" x2="96" y2="8"/><line x1="96" y1="12.8" x2="93.45" y2="10.25"/><line x1="96" y1="12.8" x2="98.55" y2="10.25"/>
+        <line x1="96" y1="20" x2="106.39" y2="14"/><line x1="102.24" y1="16.4" x2="103.17" y2="12.92"/><line x1="102.24" y1="16.4" x2="105.71" y2="17.33"/>
+        <line x1="96" y1="20" x2="106.39" y2="26"/><line x1="102.24" y1="23.6" x2="105.71" y2="22.67"/><line x1="102.24" y1="23.6" x2="103.17" y2="27.08"/>
+        <line x1="96" y1="20" x2="96" y2="32"/><line x1="96" y1="27.2" x2="98.55" y2="29.75"/><line x1="96" y1="27.2" x2="93.45" y2="29.75"/>
+        <line x1="96" y1="20" x2="85.61" y2="26"/><line x1="89.76" y1="23.6" x2="88.83" y2="27.08"/><line x1="89.76" y1="23.6" x2="86.29" y2="22.67"/>
+        <line x1="96" y1="20" x2="85.61" y2="14"/><line x1="89.76" y1="16.4" x2="86.29" y2="17.33"/><line x1="89.76" y1="16.4" x2="88.83" y2="12.92"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Layers of Kindness home">
+      <svg role="img" aria-label="Layers of Kindness logo"><use href="#mark"/></svg>
+      <span><b>Layers of Kindness</b><small>WARMTH FOR METRO DETROIT</small></span>
+    </a>
+    <nav>
+      <a href="#mission">Mission</a>
+      <a href="#needs">What We Need</a>
+      <a href="#wall">Wall of Warmth</a>
+      <a href="#donate" class="btn small">Donate a Layer</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band">
+    <div class="wrap hero">
+      <div class="stack">
+        <p class="eyebrow">Winter is coming to Detroit</p>
+        <h1>Every layer you give comes with a little kindness.</h1>
+        <p class="lead">We collect warm winter clothing for our unhoused neighbors in Metro Detroit. Every item goes out with a personal note from the person who gave it, because staying warm is about more than a coat.</p>
+        <div class="actions">
+          <a href="#donate" class="btn">Donate a Layer</a>
+          <a href="#wall" class="btn ghost">Read the notes</a>
+        </div>
+      </div>
+      <div class="counter" aria-live="polite">
+        <div><strong id="c-items">0</strong>items pledged</div>
+        <div><strong id="c-notes">0</strong>notes written</div>
+        <div><strong>8</strong>kinds of winter gear</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="mission">
+    <div class="wrap stack" style="gap:28px">
+      <div class="stack">
+        <h2>Our Mission</h2>
+        <p class="lead">Layers of Kindness provides warm winter clothing to less fortunate people across Metro Detroit during the coldest months of the year, and pairs every donation with a personalized message so the people we serve know someone in their community is thinking of them.</p>
+      </div>
+      <div class="grid">
+        <div class="step"><span class="n">1</span><h3>Give a layer</h3><p>Pledge a coat, hat, gloves, socks, or anything on our needs list.</p></div>
+        <div class="step"><span class="n">2</span><h3>Write a note</h3><p>Add a short personal message. We print it on a card and tuck it into your item.</p></div>
+        <div class="step"><span class="n">3</span><h3>We deliver warmth</h3><p>Items are sorted and handed out through local shelters and outreach partners.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack" style="gap:24px">
+      <div class="stack">
+        <h2>Why It Matters</h2>
+        <p class="lead">Michigan winters are dangerous for anyone without reliable shelter. Shelters fill up fast, and many people spend long hours outside waiting, walking, or working in freezing temperatures.</p>
+      </div>
+      <!-- TODO (Oliver): replace each # with a real number from our research sources -->
+      <div class="grid">
+        <div class="stat"><strong>#</strong><p>people experiencing homelessness in Detroit (2026 Point-in-Time Count)</p></div>
+        <div class="stat"><strong>#</strong><p>people unsheltered on the night of the count (HAND / Detroit homeless data)</p></div>
+        <div class="stat"><strong>#%</strong><p>change in homelessness reported by Volunteers of America</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="needs">
+    <div class="wrap stack" style="gap:24px">
+      <div class="stack">
+        <h2>What We Need</h2>
+        <p>Clean, gently used or new items only. Socks and underwear must be new.</p>
+      </div>
+      <div class="grid" id="needs-grid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="donate">
+    <div class="wrap donate">
+      <div class="stack">
+        <h2>Donate a Layer</h2>
+        <p class="lead">Tell us what you're giving and write a note for the person who will receive it. Your note is printed on a card and tucked into the item.</p>
+        <p class="muted">Notes appear on the Wall of Warmth with your first name.</p>
+      </div>
+      <div id="donate-box">
+        <form id="donate-form" novalidate>
+          <div class="errors" id="errors" hidden></div>
+          <div class="field">
+            <label for="f-name">First name or nickname</label>
+            <input type="text" id="f-name" maxlength="40" autocomplete="given-name">
+          </div>
+          <fieldset>
+            <legend>What are you donating?</legend>
+            <div class="checks" id="f-items"></div>
+          </fieldset>
+          <div class="field">
+            <label for="f-qty">How many items in total?</label>
+            <input type="number" id="f-qty" min="1" max="100" value="1">
+          </div>
+          <div class="field">
+            <label for="f-msg">Your personalized message</label>
+            <textarea id="f-msg" rows="4" maxlength="280" placeholder="Stay warm out there. Someone in Detroit is rooting for you."></textarea>
+            <span class="muted" id="f-count">0 / 280</span>
+          </div>
+          <p class="notice" id="save-note" hidden></p>
+          <button type="submit" class="btn" id="f-submit">Send my layer</button>
+        </form>
+        <div class="done" id="done" hidden>
+          <svg width="96" height="96" aria-hidden="true"><use href="#mark"/></svg>
+          <h2 id="done-title">Thank you!</h2>
+          <p class="lead" id="done-text">Your layer and your note will help someone in Metro Detroit stay warm this winter.</p>
+          <button type="button" class="btn ghost" id="again">Donate another layer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tint" id="wall">
+    <div class="wrap stack" style="gap:24px">
+      <div class="stack">
+        <h2>Wall of Warmth</h2>
+        <p class="lead">Notes from our donors. Each one goes out tucked into a coat, hat, or pair of gloves.</p>
+      </div>
+      <div id="notes" class="notes"></div>
+      <div id="notes-empty" class="empty">
+        <p><strong>No notes yet.</strong> <span id="notes-empty-text">Loading notes…</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack" style="gap:24px">
+      <h2>Our Team</h2>
+      <div class="grid" id="team"></div>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap stack">
+      <h2>Our Research Sources</h2>
+      <ol class="sources" id="sources"></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg width="48" height="48" aria-hidden="true"><use href="#mark"/></svg>
+    <p><strong>Layers of Kindness</strong> · Metro Detroit, Michigan</p>
+    <p class="muted">A COMA 105 student nonprofit project by Lenny Merro, Oliver Wiest, Lamar Gentry Jr. and Dario Brahimaj.</p>
+  </div>
+</footer>
+
+<script>
+// ---- Content (same lists as app.py in the Flask version) ----
+const ITEMS = [
+  ["coats", "Winter coats", "Adult sizes M-3XL are needed most"],
+  ["hats", "Hats & beanies", "Knit or fleece, any color"],
+  ["gloves", "Gloves & mittens", "Insulated if possible"],
+  ["scarves", "Scarves", "Hand-knit ones are extra special"],
+  ["socks", "Warm socks", "New only, wool or thermal"],
+  ["thermals", "Thermal underwear", "New only, all sizes"],
+  ["boots", "Winter boots", "Waterproof, gently used is fine"],
+  ["blankets", "Blankets", "Fleece or wool"],
+];
+const ITEM_NAMES = Object.fromEntries(ITEMS.map(([k, n]) => [k, n]));
+const TEAM = [
+  ["Lenny Merro", "Project Overlook / Presentation Formatter"],
+  ["Oliver Wiest", "Presentation Info / Compiling Sources"],
+  ["Lamar Gentry Jr.", "Essay Writer"],
+  ["Dario Brahimaj", "Website Development & Presentation Design"],
+];
+const SOURCES = [
+  ["Homeless Action Network of Detroit (HAND)", "https://www.handetroit.org"],
+  ["Detroit Transparent Homeless Data", null],
+  ["2026 CoC Point-in-Time Count", null],
+  ["ClickOnDetroit.com", "https://www.clickondetroit.com"],
+  ["City of Detroit (detroitmi.gov)", "https://detroitmi.gov"],
+  ["Planet Detroit (unhoused in Detroit)", "https://planetdetroit.org"],
+  ["Volunteers of America: homelessness surge", "https://www.voa.org"],
+  ["Nonprofit Apparel: guidelines for what's needed", null],
+];
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+// ---- Static sections ----
+for (const [key, name, note] of ITEMS) {
+  const card = el("div", "need"); card.append(el("h3", null, name), el("p", "muted", note));
+  $("needs-grid").append(card);
+  const lab = el("label", "check"); const cb = document.createElement("input");
+  cb.type = "checkbox"; cb.value = key; cb.id = "item-" + key;
+  lab.append(cb, document.createTextNode(" " + name)); $("f-items").append(lab);
+}
+for (const [name, role] of TEAM) {
+  const m = el("div", "member"); m.append(el("div", "avatar", name[0]), el("h3", null, name), el("p", "muted", role));
+  $("team").append(m);
+}
+for (const [label, link] of SOURCES) {
+  const li = document.createElement("li");
+  if (link) { const a = el("a", null, label); a.href = link; a.target = "_blank"; a.rel = "noopener"; li.append(a); }
+  else li.textContent = label;
+  $("sources").append(li);
+}
+
+const msg = $("f-msg");
+msg.addEventListener("input", () => { $("f-count").textContent = msg.value.length + " / 280"; });
+
+// ---- Wall of Warmth + counters ----
+function renderNotes(pledges) {
+  const box = $("notes"); box.replaceChildren();
+  let items = 0;
+  for (const p of pledges) {
+    items += Number(p.quantity) || 0;
+    const q = el("blockquote", "note");
+    q.append(el("p", null, "“" + String(p.message || "") + "”"), el("cite", null, "— " + String(p.name || "A friend")));
+    const tags = el("div", "tags");
+    for (const k of Array.isArray(p.items) ? p.items : []) tags.append(el("span", "tag", ITEM_NAMES[k] || String(k)));
+    q.append(tags); box.append(q);
+  }
+  $("c-items").textContent = items;
+  $("c-notes").textContent = pledges.length;
+  $("notes-empty").hidden = pledges.length > 0;
+  if (!pledges.length) $("notes-empty-text").textContent = "Be the first to write one in the form above.";
+}
+
+// ---- Form checks (same rules as the Flask version) ----
+function readForm() {
+  const name = $("f-name").value.trim();
+  const items = [...$("f-items").querySelectorAll("input:checked")].map((c) => c.value);
+  const quantity = parseInt($("f-qty").value, 10);
+  const message = msg.value.trim();
+  const errors = [];
+  if (!name) errors.push("Please tell us your first name or a nickname.");
+  if (!items.length) errors.push("Pick at least one item you're donating.");
+  if (!(quantity >= 1 && quantity <= 100)) errors.push("Quantity should be between 1 and 100.");
+  if (!message) errors.push("Write a short note. It's the heart of what we do!");
+  else if (message.length > 280) errors.push("Keep your note under 280 characters.");
+  return { data: { name, items, quantity, message }, errors };
+}
+function showErrors(list) {
+  const box = $("errors"); box.replaceChildren();
+  if (!list.length) { box.hidden = true; return; }
+  const ul = document.createElement("ul"); ul.style.margin = "0";
+  for (const e of list) ul.append(el("li", null, e));
+  box.append(ul); box.hidden = false;
+}
+function showDone(name, savedForEveryone) {
+  $("donate-form").hidden = true; $("done").hidden = false;
+  $("done-title").textContent = "Thank you, " + name + "!";
+  $("done-text").textContent = savedForEveryone
+    ? "Your layer and your note will help someone in Metro Detroit stay warm this winter. Your note is now on the Wall of Warmth."
+    : "Your layer and your note will help someone in Metro Detroit stay warm this winter.";
+}
+$("again").addEventListener("click", () => {
+  $("donate-form").reset(); $("f-count").textContent = "0 / 280";
+  $("done").hidden = true; $("donate-form").hidden = false;
+});
+
+// ---- Shared storage: pledges live in the artifact's database ----
+let db = null, canWrite = false, localNotes = [], sharedNotes = [];
+const renderAll = () => renderNotes([...localNotes, ...sharedNotes]);
+
+$("donate-form").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const { data, errors } = readForm();
+  showErrors(errors);
+  if (errors.length) return;
+  if (db && canWrite) {
+    $("f-submit").disabled = true;
+    try {
+      await db.collection("pledges").add({ ...data, createdAt: new Date().toISOString() });
+      showDone(data.name, true);
+    } catch (e) {
+      showErrors(["We couldn't save your note just now. Please try again in a moment."]);
+    } finally { $("f-submit").disabled = false; }
+  } else {
+    // Visitors who can't write to the shared wall still see their note (only in this browser view).
+    localNotes.unshift(data); renderAll(); showDone(data.name, false);
+  }
+});
+
+renderNotes([]);
+(async () => {
+  const use = (n) => (window.claude ? window.claude.use(n) : Promise.resolve(null));
+  const user = await use("user");
+  db = await use("db");
+  if (!db) {
+    $("notes-empty-text").textContent = "Sign in to claude.ai to see notes from other donors.";
+    return;
+  }
+  canWrite = user ? (await user.can("data.write")) !== false : true;
+  if (!canWrite) {
+    const n = $("save-note"); n.hidden = false;
+    n.textContent = "Demo mode: you can try the form, but only team members can add notes to the shared Wall of Warmth.";
+  }
+  const timer = setTimeout(() => { $("notes-empty-text").textContent = "Notes are taking a while to load. Refresh to try again."; }, 10000);
+  db.collection("pledges").orderBy("createdAt", "desc").limit(200).onSnapshot((snap) => {
+    clearTimeout(timer);
+    sharedNotes = snap.docs.map((d) => d.data() || {});
+    renderAll();
+  }, () => {
+    clearTimeout(timer);
+    $("notes-empty-text").textContent = "Notes couldn't load right now. Refresh to try again.";
+  });
+})();
+</script>
