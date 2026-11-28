@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Thank you! - Layers of Kindness{% endblock %}
+{% block content %}
+<section class="section narrow center">
+  <img src="{{ url_for('static', filename='logo-mark.svg') }}" alt="" width="120" height="120">
+  <h1>Thank you, {{ name }}!</h1>
+  <p class="lead">Your layer - and your note - will help someone in Metro Detroit stay warm this winter.</p>
+  <p><a href="{{ url_for('messages') }}" class="btn">See the Wall of Warmth</a>
+     <a href="{{ url_for('home') }}" class="btn btn-ghost">Back home</a></p>
+</section>
+{% endblock %}

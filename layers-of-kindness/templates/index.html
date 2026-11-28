@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- HERO: the first thing visitors see -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Winter is coming to Detroit</p>
+    <h1>Every layer you give comes with a little kindness.</h1>
+    <p class="lead">We collect warm winter clothing for our unhoused neighbors in Metro Detroit,
+      and every item goes out with a <strong>personal, handwritten-style note</strong> from the
+      person who gave it. Because staying warm is about more than a coat.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('donate') }}" class="btn">Donate a Layer</a>
+      <a href="{{ url_for('messages') }}" class="btn btn-ghost">Read the notes</a>
+    </div>
+  </div>
+  <div class="hero-counter">
+    <div><span class="big">{{ totals['items'] }}</span><span>items pledged</span></div>
+    <div><span class="big">{{ totals['pledges'] }}</span><span>notes written</span></div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section id="mission" class="section">
+  <h2>Our Mission</h2>
+  <p class="lead">Layers of Kindness provides warm winter clothing to less fortunate people across
+    Metro Detroit during the coldest months of the year - and pairs every donation with a personalized
+    message, so the people we serve know someone in their community is thinking of them.</p>
+
+  <div class="steps">
+    <div class="step"><span class="step-num">1</span><h3>Give a layer</h3>
+      <p>Pledge a coat, hat, gloves, socks, or anything on our needs list.</p></div>
+    <div class="step"><span class="step-num">2</span><h3>Write a note</h3>
+      <p>Add a short personal message. We print it on a card and tuck it in your item.</p></div>
+    <div class="step"><span class="step-num">3</span><h3>We deliver warmth</h3>
+      <p>Items are sorted and handed out through local shelters and outreach partners.</p></div>
+  </div>
+</section>
+
+<!-- WHY IT MATTERS: numbers come from the group's research sources -->
+<section class="section section-tint">
+  <h2>Why It Matters</h2>
+  <p>Michigan winters are dangerous for anyone without reliable shelter. Shelters fill up fast,
+    and many people spend long hours outside waiting, walking, or working in freezing temperatures.</p>
+  <div class="stats">
+    <!-- TODO (Oliver): replace each placeholder with a real number + source from our research -->
+    <div class="stat todo"><span class="big">#</span>
+      <p>people experiencing homelessness in Detroit (2026 Point-in-Time Count)</p></div>
+    <div class="stat todo"><span class="big">#</span>
+      <p>people unsheltered on the night of the count (HAND / Detroit homeless data)</p></div>
+    <div class="stat todo"><span class="big">#%</span>
+      <p>change in homelessness reported by Volunteers of America</p></div>
+  </div>
+</section>
+
+<!-- WHAT WE NEED: built from the ITEMS list in app.py -->
+<section id="needs" class="section">
+  <h2>What We Need</h2>
+  <p>Clean, gently used or new items only. Socks and underwear must be new.</p>
+  <div class="needs">
+    {% for key, name, note in items %}
+    <div class="need"><h3>{{ name }}</h3><p>{{ note }}</p></div>
+    {% endfor %}
+  </div>
+  <p class="center"><a href="{{ url_for('donate') }}" class="btn">Pledge an item</a></p>
+</section>
+
+{% if recent %}
+<section class="section section-tint">
+  <h2>Recent Notes</h2>
+  <div class="notes">
+    {% for r in recent %}
+    <blockquote class="note"><p>&ldquo;{{ r['message'] }}&rdquo;</p><cite>&mdash; {{ r['name'] }}</cite></blockquote>
+    {% endfor %}
+  </div>
+  <p class="center"><a href="{{ url_for('messages') }}">See the whole Wall of Warmth &rarr;</a></p>
+</section>
+{% endif %}
+
+<!-- TEAM -->
+<section class="section">
+  <h2>Our Team</h2>
+  <div class="team">
+    {% for name, role in team %}
+    <div class="member"><div class="avatar">{{ name[0] }}</div><h3>{{ name }}</h3><p>{{ role }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- SOURCES (assignment requires at least 8) -->
+<section class="section section-tint">
+  <h2>Our Research Sources</h2>
+  <ol class="sources">
+    {% for label, link in sources %}
+    <li>{% if link %}<a href="{{ link }}" target="_blank" rel="noopener">{{ label }}</a>{% else %}{{ label }}{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endblock %}
