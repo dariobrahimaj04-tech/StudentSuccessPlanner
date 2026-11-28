@@ -74,7 +74,9 @@ nav a:hover { color: var(--red); }
 .step { display: grid; gap: 8px; }
 .step .n { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #1F2A44; font-weight: 700; }
 .need { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--orange); border-radius: 12px; padding: 18px; display: grid; gap: 4px; }
-.stat { border: 2px dashed var(--orange); border-radius: 12px; padding: 20px; text-align: center; display: grid; gap: 6px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--red); border-radius: 12px; padding: 20px; text-align: center; display: grid; gap: 6px; align-content: start; }
+.stat small { color: var(--muted); font-size: .78rem; }
+.fine { font-size: .85rem; color: var(--muted); }
 .stat strong { font: 700 2.2rem/1 var(--display); color: var(--red); }
 .member { text-align: center; display: grid; gap: 4px; justify-items: center; }
 .avatar { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--heading); color: var(--bg); font: 700 1.5rem var(--display); }
@@ -195,12 +197,13 @@ footer .muted { color: #B8BFD0; }
         <h2>Why It Matters</h2>
         <p class="lead">Michigan winters are dangerous for anyone without reliable shelter. Shelters fill up fast, and many people spend long hours outside waiting, walking, or working in freezing temperatures.</p>
       </div>
-      <!-- TODO (Oliver): replace each # with a real number from our research sources -->
       <div class="grid">
-        <div class="stat"><strong>#</strong><p>people experiencing homelessness in Detroit (2026 Point-in-Time Count)</p></div>
-        <div class="stat"><strong>#</strong><p>people unsheltered on the night of the count (HAND / Detroit homeless data)</p></div>
-        <div class="stat"><strong>#%</strong><p>change in homelessness reported by Volunteers of America</p></div>
+        <div class="stat"><strong>1,725</strong><p>people experiencing homelessness in Detroit, Highland Park and Hamtramck on one night in January 2024</p><small>City of Detroit, 2025 homelessness report</small></div>
+        <div class="stat"><strong>1,442</strong><p>people in shelters and housing programs on the night of January 29, 2025</p><small>HAND 2025 Point-in-Time Count</small></div>
+        <div class="stat"><strong>609</strong><p>of those people were in families with children</p><small>HAND 2025 Point-in-Time Count</small></div>
+        <div class="stat"><strong>+33%</strong><p>rise in chronic homelessness in one year, from 251 people to 334</p><small>HAND, 2024 to 2025</small></div>
       </div>
+      <p class="fine">The 2025 count only covered people in shelters. HUD requires counting people sleeping outside every other year, so the 1,725 figure from 2024 is the most recent total that includes them. Results from the January 2026 count are posted at handetroit.org/reports.</p>
     </div>
   </section>
 

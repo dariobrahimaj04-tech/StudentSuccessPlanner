@@ -68,7 +68,8 @@ nav a:hover { color: var(--red); }
 .need p, .member p { margin: 0; color: var(--muted); }
 .stat { text-align: center; }
 .stat .big { color: var(--red); }
-.stat.todo { outline: 2px dashed var(--orange); }   /* placeholder until real stats are added */
+.stat { border-top: 5px solid var(--red); }
+.stat small { color: var(--muted); font-size: .78rem; }
 .member { text-align: center; }
 .avatar { width: 64px; height: 64px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center;
   background: var(--navy); color: #fff; font-size: 1.6rem; font-family: Georgia, serif; }
