@@ -22,5 +22,4 @@ Open http://127.0.0.1:5000
 | `static/logo.png`, `logo-mark.png` | Logo images for the presentation slides |
 
 ## Still to do
-- Swap in the 2026 Point-in-Time numbers once we confirm them at handetroit.org/reports.
 - Add drop-off locations/dates once we decide them.

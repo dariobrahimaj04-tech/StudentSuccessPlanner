@@ -52,6 +52,19 @@ ITEMS = [
 ]
 ITEM_NAMES = {key: name for key, name, _ in ITEMS}
 
+# Shelters we plan to deliver to. Bed counts come from the 2026 Detroit
+# Housing Inventory Count spreadsheet (HAND), "EMERGENCY SHELTER" tab.
+SHELTERS = [
+    ("Detroit Rescue Mission Ministries", "569 emergency beds, 189 for families"),
+    ("Cass Community Social Services", "309 emergency beds, 176 for families"),
+    ("Neighborhood Service Organization (NSO)", "235 emergency beds"),
+    ("COTS (Coalition on Temporary Shelter)", "107 beds, all for families"),
+    ("Pope Francis Center", "67 beds"),
+    ("The Salvation Army", "55 beds, 27 for families"),
+    ("Covenant House Michigan", "45 beds for young people"),
+    ("Michigan Veterans Foundation", "25 beds for veterans"),
+]
+
 TEAM = [
     ("Lenny Merro", "Project Overlook / Presentation Formatter"),
     ("Oliver Wiest", "Presentation Info / Compiling Sources"),
@@ -62,7 +75,7 @@ TEAM = [
 SOURCES = [
     ("Homeless Action Network of Detroit (HAND)", "https://www.handetroit.org"),
     ("Detroit Transparent Homeless Data", None),
-    ("2026 CoC Point-in-Time Count (Squarespace site)", None),
+    ("HAND 2026 Point-in-Time Count & Housing Inventory Count", "https://www.handetroit.org/reports"),
     ("ClickOnDetroit.com", "https://www.clickondetroit.com"),
     ("City of Detroit (detroitmi.gov)", "https://detroitmi.gov"),
     ("Planet Detroit (unhoused in Detroit)", "https://planetdetroit.org"),
@@ -123,7 +136,7 @@ def home():
         "ORDER BY id DESC LIMIT 3"
     ).fetchall()
     return render_template(
-        "index.html", items=ITEMS, team=TEAM, sources=SOURCES,
+        "index.html", items=ITEMS, team=TEAM, shelters=SHELTERS, sources=SOURCES,
         totals=totals, recent=recent,
     )
 

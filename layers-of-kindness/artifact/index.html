@@ -198,12 +198,12 @@ footer .muted { color: #B8BFD0; }
         <p class="lead">Michigan winters are dangerous for anyone without reliable shelter. Shelters fill up fast, and many people spend long hours outside waiting, walking, or working in freezing temperatures.</p>
       </div>
       <div class="grid">
-        <div class="stat"><strong>1,725</strong><p>people experiencing homelessness in Detroit, Highland Park and Hamtramck on one night in January 2024</p><small>City of Detroit, 2025 homelessness report</small></div>
-        <div class="stat"><strong>1,442</strong><p>people in shelters and housing programs on the night of January 29, 2025</p><small>HAND 2025 Point-in-Time Count</small></div>
-        <div class="stat"><strong>609</strong><p>of those people were in families with children</p><small>HAND 2025 Point-in-Time Count</small></div>
-        <div class="stat"><strong>+33%</strong><p>rise in chronic homelessness in one year, from 251 people to 334</p><small>HAND, 2024 to 2025</small></div>
+        <div class="stat"><strong>1,904</strong><p>people experiencing homelessness on a single night, up 9% from 2025</p><small>HAND 2026 Point-in-Time Count</small></div>
+        <div class="stat"><strong>475</strong><p>of them were children under 18, staying with their families</p><small>HAND 2026 Point-in-Time Count</small></div>
+        <div class="stat"><strong>181</strong><p>adults were sleeping outside, in cars or in abandoned buildings that night</p><small>HAND 2026 Point-in-Time Count</small></div>
+        <div class="stat"><strong>135</strong><p>were adults age 65 or older, who are at the highest risk in the cold</p><small>HAND 2026 Point-in-Time Count</small></div>
       </div>
-      <p class="fine">The 2025 count only covered people in shelters. HUD requires counting people sleeping outside every other year, so the 1,725 figure from 2024 is the most recent total that includes them. Results from the January 2026 count are posted at handetroit.org/reports.</p>
+      <p class="fine">Counted on the night of January 28, 2026 in Detroit, Hamtramck and Highland Park by the Homeless Action Network of Detroit (HAND) and the City of Detroit.</p>
     </div>
   </section>
 
@@ -214,6 +214,11 @@ footer .muted { color: #B8BFD0; }
         <p>Clean, gently used or new items only. Socks and underwear must be new.</p>
       </div>
       <div class="grid" id="needs-grid"></div>
+      <div class="stack" style="margin-top:24px">
+        <h3 style="font-size:1.5rem">Where your donations go</h3>
+        <p>We plan to deliver to Detroit emergency shelters, starting with the largest. Bed counts are from the 2026 Detroit Housing Inventory Count.</p>
+      </div>
+      <div class="grid" id="shelters"></div>
     </div>
   </section>
 
@@ -305,6 +310,16 @@ const ITEMS = [
   ["boots", "Winter boots", "Waterproof, gently used is fine"],
   ["blankets", "Blankets", "Fleece or wool"],
 ];
+const SHELTERS = [
+  ["Detroit Rescue Mission Ministries", "569 emergency beds, 189 for families"],
+  ["Cass Community Social Services", "309 emergency beds, 176 for families"],
+  ["Neighborhood Service Organization (NSO)", "235 emergency beds"],
+  ["COTS (Coalition on Temporary Shelter)", "107 beds, all for families"],
+  ["Pope Francis Center", "67 beds"],
+  ["The Salvation Army", "55 beds, 27 for families"],
+  ["Covenant House Michigan", "45 beds for young people"],
+  ["Michigan Veterans Foundation", "25 beds for veterans"],
+];
 const ITEM_NAMES = Object.fromEntries(ITEMS.map(([k, n]) => [k, n]));
 const TEAM = [
   ["Lenny Merro", "Project Overlook / Presentation Formatter"],
@@ -315,7 +330,7 @@ const TEAM = [
 const SOURCES = [
   ["Homeless Action Network of Detroit (HAND)", "https://www.handetroit.org"],
   ["Detroit Transparent Homeless Data", null],
-  ["2026 CoC Point-in-Time Count", null],
+  ["HAND 2026 Point-in-Time Count & Housing Inventory Count", "https://www.handetroit.org/reports"],
   ["ClickOnDetroit.com", "https://www.clickondetroit.com"],
   ["City of Detroit (detroitmi.gov)", "https://detroitmi.gov"],
   ["Planet Detroit (unhoused in Detroit)", "https://planetdetroit.org"],
@@ -333,6 +348,11 @@ for (const [key, name, note] of ITEMS) {
   const lab = el("label", "check"); const cb = document.createElement("input");
   cb.type = "checkbox"; cb.value = key; cb.id = "item-" + key;
   lab.append(cb, document.createTextNode(" " + name)); $("f-items").append(lab);
+}
+for (const [name, beds] of SHELTERS) {
+  const card = el("div", "need"); card.style.borderTopColor = "var(--red)";
+  card.append(el("h3", null, name), el("p", "muted", beds));
+  $("shelters").append(card);
 }
 for (const [name, role] of TEAM) {
   const m = el("div", "member"); m.append(el("div", "avatar", name[0]), el("h3", null, name), el("p", "muted", role));
