@@ -17,6 +17,7 @@ Run it:
 Then open http://127.0.0.1:5000 in your browser.
 """
 
+import os
 import sqlite3
 from datetime import datetime
 from pathlib import Path
@@ -24,7 +25,14 @@ from pathlib import Path
 from flask import Flask, g, redirect, render_template, request, url_for
 
 BASE_DIR = Path(__file__).parent
-DB_PATH = BASE_DIR / "kindness.db"
+# On Vercel the project folder is read-only; only /tmp can be written to.
+# Vercel sets the VERCEL environment variable, so we use it to pick the path.
+# NOTE: /tmp on Vercel is wiped whenever the server restarts, so pledges
+# saved on the live site are temporary (fine for a class demo).
+if os.environ.get("VERCEL"):
+    DB_PATH = Path("/tmp/kindness.db")
+else:
+    DB_PATH = BASE_DIR / "kindness.db"
 MESSAGE_LIMIT = 280  # max characters for a personalized note
 
 app = Flask(__name__)
