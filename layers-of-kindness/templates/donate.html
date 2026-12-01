@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Donate a Layer - Layers of Kindness{% endblock %}
+{% block content %}
+<section class="section narrow">
+  <h1>Donate a Layer</h1>
+  <p class="lead">Tell us what you're giving and write a note for the person who will receive it.</p>
+
+  {% if errors %}
+  <div class="errors" role="alert">
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  <form method="post" class="card">
+    <label>First name or nickname
+      <input name="name" value="{{ form.get('name', '') }}" maxlength="60" required>
+    </label>
+    <label>Email <span class="muted">(optional - only for drop-off details)</span>
+      <input type="email" name="email" value="{{ form.get('email', '') }}">
+    </label>
+
+    <fieldset>
+      <legend>What are you donating?</legend>
+      <div class="checks">
+        {% for key, name, note in items %}
+        <label class="check"><input type="checkbox" name="items" value="{{ key }}"
+          {% if key in form.getlist('items') %}checked{% endif %}> {{ name }}</label>
+        {% endfor %}
+      </div>
+    </fieldset>
+
+    <label>How many items in total?
+      <input type="number" name="quantity" min="1" max="100" value="{{ form.get('quantity', '1') }}">
+    </label>
+
+    <label>Your personalized message
+      <textarea name="message" id="message" rows="4" maxlength="{{ limit }}" required
+        placeholder="e.g. Stay warm out there - someone in Detroit is rooting for you.">{{ form.get('message', '') }}</textarea>
+      <span class="muted" id="count">0 / {{ limit }}</span>
+    </label>
+
+    <label class="check"><input type="checkbox" name="show_public" value="1"
+      {% if form.get('show_public') %}checked{% endif %}> Share my note on the Wall of Warmth</label>
+
+    <button type="submit" class="btn">Send my layer</button>
+  </form>
+</section>
+
+<script>
+  // Tiny live character counter for the message box.
+  const box = document.getElementById('message'), count = document.getElementById('count');
+  const update = () => count.textContent = box.value.length + ' / {{ limit }}';
+  box.addEventListener('input', update); update();
+</script>
+{% endblock %}

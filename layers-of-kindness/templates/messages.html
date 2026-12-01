@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Wall of Warmth - Layers of Kindness{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Wall of Warmth</h1>
+  <p class="lead">Notes our donors chose to share. Each one is tucked into a coat, hat, or pair of gloves.</p>
+  {% if notes %}
+  <div class="notes">
+    {% for n in notes %}
+    <blockquote class="note">
+      <p>&ldquo;{{ n.message }}&rdquo;</p>
+      <cite>&mdash; {{ n.name }}</cite>
+      <div class="tags">{% for i in n['items'] %}<span class="tag">{{ i }}</span>{% endfor %}</div>
+    </blockquote>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="card center">No notes yet. <a href="{{ url_for('donate') }}">Be the first to write one!</a></p>
+  {% endif %}
+</section>
+{% endblock %}

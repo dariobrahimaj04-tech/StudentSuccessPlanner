@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Layers of Kindness{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo-mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <a href="{{ url_for('home') }}" class="brand">
+      <img src="{{ url_for('static', filename='logo.svg') }}" alt="Layers of Kindness - Warmth for Metro Detroit">
+    </a>
+    <nav>
+      <a href="{{ url_for('home') }}#mission">Mission</a>
+      <a href="{{ url_for('home') }}#needs">What We Need</a>
+      <a href="{{ url_for('messages') }}">Wall of Warmth</a>
+      <a href="{{ url_for('donate') }}" class="btn btn-small">Donate a Layer</a>
+    </nav>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <img src="{{ url_for('static', filename='logo-mark.svg') }}" alt="" width="48" height="48">
+    <p><strong>Layers of Kindness</strong> &middot; Metro Detroit, Michigan</p>
+    <p class="muted">A COMA 105 student nonprofit project.</p>
+  </footer>
+</body>
+</html>
