@@ -155,10 +155,52 @@ footer .muted { color: #B8BFD0; }
 .faq summary { cursor: pointer; font-weight: 700; color: var(--heading); }
 .faq details p { margin-top: 8px; }
 
+/* Charts: colors validated for color-blind separation in both themes */
+:root { --c-shel: #3E6AB8; --c-out: #C8472D; --c-mute: #C3CAD8; --c-hi: #C8472D; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --c-shel: #6F95E0; --c-out: #E8704F; --c-mute: #4A5478; --c-hi: #E8704F; } }
+:root[data-theme="dark"] { --c-shel: #6F95E0; --c-out: #E8704F; --c-mute: #4A5478; --c-hi: #E8704F; }
+.charts { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.chart { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; align-content: start; min-width: 0; }
+.chart figcaption { display: grid; gap: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.sw-shel { background: var(--c-shel); } .sw-out { background: var(--c-out); }
+.bars { display: grid; gap: 10px; }
+.bar-row { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 3.6em; align-items: center; gap: 10px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.bar-row .lbl { color: var(--fg); }
+.bar-row .val { text-align: right; font-weight: 700; color: var(--heading); }
+.track { display: flex; gap: 2px; height: 22px; }
+.seg { height: 100%; border-radius: 0; cursor: default; }
+.seg:first-child { border-radius: 4px 0 0 4px; }
+.seg:last-child { border-radius: 0 4px 4px 0; }
+.seg:only-child { border-radius: 4px; }
+.seg.shel { background: var(--c-shel); } .seg.out { background: var(--c-out); }
+.seg.none { background: transparent; border: 2px dashed var(--line); border-radius: 0 4px 4px 0; }
+.seg.mute { background: var(--c-mute); } .seg.hi { background: var(--c-hi); }
+.seg:hover, .seg:focus-visible { filter: brightness(1.12); outline: 2px solid var(--heading); outline-offset: 1px; }
+.tip { position: fixed; z-index: 20; pointer-events: none; background: var(--heading); color: var(--bg); font-size: .82rem; padding: 6px 10px; border-radius: 8px; max-width: 240px; }
+.table-view summary { cursor: pointer; font-weight: 600; color: var(--red); }
+.table-scroll { overflow-x: auto; display: flex; gap: 24px; flex-wrap: wrap; margin-top: 12px; }
+.table-scroll table { border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.table-scroll th, .table-scroll td { padding: 6px 12px; border-bottom: 1px solid var(--line); text-align: right; }
+.table-scroll th:first-child, .table-scroll td:first-child { text-align: left; }
+#chart-items { margin-bottom: 4px; }
+
+/* QR */
+.qr-band { background: #1F2A44; color: #F4EFE6; }
+.qr-band h2 { color: #F4EFE6; }
+.qr-band .eyebrow { color: var(--gold); }
+.qr-wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.qr-box { background: #fff; border-radius: 16px; padding: 18px; justify-self: center; display: grid; gap: 8px; justify-items: center; }
+.qr-box .muted { color: #555B68; font-size: .8rem; overflow-wrap: anywhere; text-align: center; max-width: 220px; }
+@media (max-width: 760px) { .qr-wrap { grid-template-columns: 1fr; } }
+
 @media (prefers-reduced-motion: reduce) { .goal-bar span { transition: none; } }
 @media (max-width: 760px) {
   .hero, .donate { grid-template-columns: 1fr; }
   .band { padding-block: 40px; }
+  header.top { position: static; }
   nav { gap: 12px; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -309,7 +351,43 @@ footer .muted { color: #B8BFD0; }
         <div class="stat"><strong>181</strong><p>adults were sleeping outside, in cars or in abandoned buildings that night</p><small>HAND 2026 Point-in-Time Count</small></div>
         <div class="stat"><strong>135</strong><p>were adults age 65 or older, who are at the highest risk in the cold</p><small>HAND 2026 Point-in-Time Count</small></div>
       </div>
-      <p class="fine">Counted on the night of January 28, 2026 in Detroit, Hamtramck and Highland Park by the Homeless Action Network of Detroit (HAND) and the City of Detroit.</p>
+
+      <div class="charts">
+        <figure class="chart" id="chart-years">
+          <figcaption>
+            <h3>People counted on one January night</h3>
+            <p class="muted">Detroit, Hamtramck and Highland Park</p>
+          </figcaption>
+          <div class="legend">
+            <span><i class="sw sw-shel"></i>In a shelter or housing program</span>
+            <span><i class="sw sw-out"></i>Outside, with no shelter</span>
+          </div>
+          <div class="bars" id="year-bars"></div>
+          <p class="fine">* In 2025 only shelters were counted. HUD requires the outdoor count every other year.</p>
+        </figure>
+        <figure class="chart" id="chart-ages">
+          <figcaption>
+            <h3>Ages of the people counted in 2026</h3>
+            <p class="muted">Children are the largest single age group.</p>
+          </figcaption>
+          <div class="bars" id="age-bars"></div>
+        </figure>
+      </div>
+      <details class="table-view">
+        <summary>Show the numbers as a table</summary>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Year</th><th>In shelter</th><th>Outside</th><th>Total</th></tr></thead>
+            <tbody id="year-table"></tbody>
+          </table>
+          <table>
+            <thead><tr><th>Age group (2026)</th><th>People</th></tr></thead>
+            <tbody id="age-table"></tbody>
+          </table>
+        </div>
+      </details>
+      <p class="fine">Sources: HAND 2025 and 2026 Point-in-Time Count reports; 2024 figures from HUD's count as shown on <a href="https://www.transparenthomelessdata.com/location/detroit-mi" target="_blank" rel="noopener">Transparent Homeless Data</a>. Counted on the night of January 28, 2026 by the Homeless Action Network of Detroit (HAND) and the City of Detroit.</p>
+      <div class="tip" id="tip" role="status" hidden></div>
     </div>
   </section>
 
@@ -385,10 +463,26 @@ footer .muted { color: #B8BFD0; }
         <h2>Wall of Warmth</h2>
         <p class="lead">Notes from our donors. Each one goes out tucked into a coat, hat, or pair of gloves.</p>
       </div>
+      <figure class="chart" id="chart-items">
+        <figcaption><h3>What's been pledged so far</h3><p class="muted">Items people have chosen, counted per pledge. Updates as new pledges come in.</p></figcaption>
+        <div class="bars" id="item-bars"></div>
+      </figure>
       <div id="notes" class="notes"></div>
       <div id="notes-empty" class="empty">
         <p><strong>No notes yet.</strong> <span id="notes-empty-text">Loading notes…</span></p>
       </div>
+      <p class="fine">Includes sample notes created for our class presentation.</p>
+    </div>
+  </section>
+
+  <section class="band qr-band" id="scan" hidden>
+    <div class="wrap qr-wrap">
+      <div class="stack">
+        <p class="eyebrow">Take out your phone</p>
+        <h2>Scan to donate a layer</h2>
+        <p class="lead">Point your camera at the code to open this site, pledge an item and write your note. It shows up on the Wall of Warmth right away.</p>
+      </div>
+      <div class="qr-box"><div id="qr"></div><p class="muted" id="qr-url"></p></div>
     </div>
   </section>
 
@@ -444,6 +538,7 @@ footer .muted { color: #B8BFD0; }
   </div>
 </footer>
 
+<script src="qrcode.js"></script>
 <script>
 // ---- Content (same lists as app.py in the Flask version) ----
 const ITEMS = [
@@ -467,6 +562,23 @@ const SHELTERS = [
   ["Michigan Veterans Foundation", "25 beds for veterans"],
 ];
 const GOAL = 500; // items we hope to collect this winter; change it here
+
+// Sample donations so the wall isn't empty during the class presentation.
+// (Labeled on the page as sample notes.)
+const SAMPLE_PLEDGES = [
+  { name: "Maya", items: ["coats", "scarves"], quantity: 3, message: "I hope this coat keeps you warm on the coldest mornings. You are not forgotten." },
+  { name: "Jordan", items: ["socks"], quantity: 10, message: "Ten pairs of fresh socks, because warm feet make every day a little better. Take care of yourself!" },
+  { name: "Aaliyah", items: ["hats", "gloves"], quantity: 4, message: "Hi neighbor! I picked the brightest hat I could find. Wishing you warm days ahead." },
+  { name: "Marcus", items: ["boots"], quantity: 2, message: "These boots walked me through a few Detroit winters. Now they're yours. Stay strong." },
+  { name: "Sofia", items: ["blankets"], quantity: 2, message: "Wrap up in this and know someone in this city is thinking of you tonight." },
+  { name: "Devon", items: ["thermals", "socks"], quantity: 6, message: "Layers on layers. Stay warm out there, friend." },
+  { name: "Priya", items: ["scarves"], quantity: 3, message: "I knit this scarf over winter break. Every stitch comes with a good wish for you." },
+  { name: "Tyler", items: ["gloves"], quantity: 5, message: "Warm hands, warm heart. Hoping this winter is kinder to you than the last." },
+  { name: "Grace", items: ["coats"], quantity: 1, message: "You matter, and this city is better with you in it." },
+  { name: "Andre", items: ["hats", "socks", "gloves"], quantity: 9, message: "From one Detroiter to another: we look out for each other here." },
+  { name: "Lina", items: ["coats", "hats"], quantity: 4, message: "For you and your little ones. I hope these bring some warmth and a smile." },
+  { name: "Chris", items: ["blankets", "thermals"], quantity: 3, message: "Sending warmth your way. Better days are coming." },
+];
 const EXAMPLES = [
   "Stay warm out there. Someone in Detroit is rooting for you.",
   "This scarf was picked out just for you. I hope it keeps you cozy all winter.",
@@ -482,7 +594,7 @@ const TEAM = [
 ];
 const SOURCES = [
   ["Homeless Action Network of Detroit (HAND)", "https://www.handetroit.org"],
-  ["Detroit Transparent Homeless Data", null],
+  ["Transparent Homeless Data: Detroit, MI", "https://www.transparenthomelessdata.com/location/detroit-mi"],
   ["HAND 2026 Point-in-Time Count & Housing Inventory Count", "https://www.handetroit.org/reports"],
   ["ClickOnDetroit.com", "https://www.clickondetroit.com"],
   ["City of Detroit (detroitmi.gov)", "https://detroitmi.gov"],
@@ -527,8 +639,80 @@ for (const text of EXAMPLES) {
 }
 $("g-target").textContent = GOAL;
 
+// QR code for the presentation: only on the public website (not inside claude.ai,
+// where the page's own address isn't the link people would share).
+if (!window.claude && typeof qrcode !== "undefined" && location.protocol.startsWith("http")) {
+  const url = location.origin + location.pathname;
+  const qr = qrcode(0, "M"); qr.addData(url); qr.make();
+  $("qr").innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: false });
+  $("qr-url").textContent = url.replace(/^https?:\/\//, "");
+  $("scan").hidden = false;
+}
+
 // ---- Wall of Warmth + counters ----
+// ---- Charts: simple bars built from HTML, with a hover/focus tooltip ----
+const YEARS = [
+  { year: "2024", shel: 1420, out: 305 },
+  { year: "2025", shel: 1442, out: null },   // outdoor count not held in 2025
+  { year: "2026", shel: 1723, out: 181 },
+];
+const AGES = [
+  ["Under 18", 478], ["18-24", 161], ["25-34", 294], ["35-44", 324],
+  ["45-54", 253], ["55-64", 259], ["65+", 135],
+];
+const fmt = (n) => Number(n).toLocaleString("en-US");
+const tip = $("tip");
+function attachTip(node, text) {
+  node.tabIndex = 0; node.setAttribute("aria-label", text);
+  const show = (x, y) => { tip.textContent = text; tip.hidden = false;
+    const w = tip.offsetWidth; tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, x - w / 2)) + "px"; tip.style.top = (y - tip.offsetHeight - 12) + "px"; };
+  node.addEventListener("mousemove", (e) => show(e.clientX, e.clientY));
+  node.addEventListener("mouseleave", () => { tip.hidden = true; });
+  node.addEventListener("focus", () => { const r = node.getBoundingClientRect(); show(r.left + r.width / 2, r.top); });
+  node.addEventListener("blur", () => { tip.hidden = true; });
+}
+function barRow(label, segments, total, max) {
+  const row = el("div", "bar-row"); const track = el("div", "track");
+  for (const s of segments) {
+    const seg = el("div", "seg " + s.cls); seg.style.width = (s.value / max) * 100 + "%";
+    attachTip(seg, s.tip); track.append(seg);
+  }
+  row.append(el("span", "lbl", label), track, el("span", "val", total));
+  return row;
+}
+function drawYears() {
+  const max = 2000;
+  for (const d of YEARS) {
+    const segs = [{ cls: "shel", value: d.shel, tip: d.year + ": " + fmt(d.shel) + " people in a shelter or housing program" }];
+    if (d.out != null) segs.push({ cls: "out", value: d.out, tip: d.year + ": " + fmt(d.out) + " people outside with no shelter" });
+    else segs.push({ cls: "none", value: 260, tip: d.year + ": the outdoor count was not held this year" });
+    $("year-bars").append(barRow(d.year, segs, d.out != null ? fmt(d.shel + d.out) : fmt(d.shel) + "*", max));
+    const tr = document.createElement("tr");
+    for (const v of [d.year, fmt(d.shel), d.out != null ? fmt(d.out) : "not counted", d.out != null ? fmt(d.shel + d.out) : fmt(d.shel) + " (shelters only)"]) tr.append(el("td", null, v));
+    $("year-table").append(tr);
+  }
+}
+function drawAges() {
+  const max = Math.max(...AGES.map((a) => a[1]));
+  for (const [label, n] of AGES) {
+    const cls = label === "Under 18" ? "hi" : "mute";
+    $("age-bars").append(barRow(label, [{ cls, value: n, tip: fmt(n) + " people aged " + label }], fmt(n), max));
+    const tr = document.createElement("tr"); tr.append(el("td", null, label), el("td", null, fmt(n))); $("age-table").append(tr);
+  }
+}
+function drawItems(pledges) {
+  const counts = Object.fromEntries(ITEMS.map(([k]) => [k, 0]));
+  for (const p of pledges) for (const k of Array.isArray(p.items) ? p.items : []) if (k in counts) counts[k]++;
+  const rows = ITEMS.map(([k, name]) => [name, counts[k]]).sort((a, b) => b[1] - a[1]);
+  const max = Math.max(1, ...rows.map((r) => r[1]));
+  const box = $("item-bars"); box.replaceChildren();
+  for (const [name, n] of rows) box.append(barRow(name, [{ cls: "shel", value: n, tip: n + " pledges include " + name.toLowerCase() }], String(n), max));
+}
+drawYears(); drawAges();
+
 function renderNotes(pledges) {
+  pledges = [...pledges, ...SAMPLE_PLEDGES];
+  drawItems(pledges);
   const box = $("notes"); box.replaceChildren();
   let items = 0;
   for (const p of pledges) {

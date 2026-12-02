@@ -58,7 +58,10 @@ def build() -> None:
     # 2. Drop a claude.ai-only setting that means nothing on a normal site.
     page = page.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
 
-    # 3. The claude.ai page is wrapped in <html>/<head>/<body> automatically.
+    # 3. Load the QR-code library (a file shipped next to the page) before our script.
+    page = page.replace("<script>\n// ---- Content", '<script src="qrcode.js"></script>\n<script>\n// ---- Content', 1)
+
+    # 4. The claude.ai page is wrapped in <html>/<head>/<body> automatically.
     #    A normal web page needs those tags itself, so we add them here.
     head_end = page.index("</style>") + len("</style>")
     head, body = page[:head_end], page[head_end:]
@@ -76,7 +79,7 @@ def build() -> None:
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(page, encoding="utf-8")
     # Logo files for the browser tab and for sharing.
-    for name in ("logo-mark.svg", "logo.svg", "logo.png"):
+    for name in ("logo-mark.svg", "logo.svg", "logo.png", "qrcode.js"):
         (OUT.parent / name).write_bytes((ROOT / "layers-of-kindness" / "static" / name).read_bytes())
     print(f"Built {OUT.relative_to(ROOT)}")
 
