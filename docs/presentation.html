@@ -143,20 +143,23 @@ p { margin: 0; }
 .j-stop.shown .j-dot { background: var(--gold); border-color: var(--gold); color: #1B2238; }
 .j-stop h3 { font-size: 24px; } .j-stop p { font-size: 18px; color: var(--muted); line-height: 1.35; }
 
-/* Note demo */
-.note-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; flex: 1; }
-.note-demo textarea { width: 100%; height: 170px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 16px; color: var(--text); font: 22px/1.4 var(--body); resize: none; }
-.note-demo textarea:focus { outline: none; border-color: var(--gold); }
-.chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { background: transparent; border: 2px dashed var(--orange); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 16px; }
-.card-wrap { perspective: 900px; display: grid; place-items: center; }
-.paper { width: 460px; min-height: 290px; background: #FFFDF7; color: #2B2B2B; border-radius: 6px; padding: 34px 36px; transform: rotate(-3deg); box-shadow: 0 20px 40px rgba(0,0,0,.4); position: relative; display: grid; gap: 14px; align-content: start; }
+/* Why we're doing this */
+.reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.reason { background: var(--card); border-radius: 18px; padding: 26px; display: grid; gap: 12px; align-content: start; border-top: 6px solid var(--gold); }
+.reason .ico { font-size: 40px; line-height: 1; }
+.reason h3 { font-size: 28px; }
+.reason p { font-size: 19px; line-height: 1.45; color: var(--muted); }
+.reason b { color: var(--text); }
+.promise { font: 600 30px/1.35 var(--display); border-left: 6px solid var(--red); padding-left: 22px; max-width: 1000px; }
+
+/* Why a note: three handwritten cards */
+.fan { display: flex; justify-content: center; gap: 34px; margin-top: 10px; }
+.paper { width: 330px; min-height: 250px; background: #FFFDF7; border-radius: 6px; padding: 32px 28px 24px; box-shadow: 0 20px 40px rgba(0,0,0,.4); position: relative; display: grid; gap: 10px; align-content: space-between; transform: rotate(var(--r)); }
 .paper::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: linear-gradient(90deg, var(--red) 33%, var(--orange) 33% 66%, var(--gold) 66%); border-radius: 6px 6px 0 0; }
-.paper .hand { padding-right: 56px; font: 600 34px/1.25 var(--hand); color: #1F2A44; overflow-wrap: anywhere; min-height: 130px; }
-.paper .sig { font: 600 28px var(--hand); color: #C8472D; text-align: right; }
-.paper .stamp { position: absolute; right: 24px; top: 26px; width: 54px; height: 54px; opacity: .9; }
-.paper.pop { animation: pop .35s ease; }
-@keyframes pop { 50% { transform: rotate(-3deg) scale(1.03); } }
+.paper .hand { font: 600 31px/1.25 var(--hand); color: #1F2A44; }
+.paper .sig { font: 600 25px var(--hand); color: #C8472D; text-align: right; }
+.slide.active .paper { animation: drop .7s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--i) * .25s + .2s); }
+@keyframes drop { from { opacity: 0; transform: translateY(-60px) rotate(0deg); } }
 
 /* Shelters */
 .shelter-bars .bar-row { grid-template-columns: 380px 1fr 70px; font-size: 20px; }
@@ -317,7 +320,20 @@ ol.src span { color: var(--muted); }
     <aside class="notes">Left chart: total went from 1,725 in 2024 to 1,904 in 2026. Right chart: under-18 is the largest single age group, 478 people. That's why we also collect kids' sizes.</aside>
   </section>
 
-  <!-- 5. LAYER UP GAME -->
+  <!-- 5. WHY WE'RE DOING THIS -->
+  <section class="slide" data-speaker="Lamar">
+    <p class="eyebrow">Why we're doing this</p>
+    <h2>Winter doesn't wait, and nobody should face it alone.</h2>
+    <div class="reasons">
+      <div class="reason step"><span class="ico" aria-hidden="true">❄️</span><h3>Winter here is dangerous</h3><p>Detroit nights stay below freezing for months. Without warm layers, frostbite and hypothermia are real risks, and <b><span data-num="unsheltered"></span> people</b> were sleeping outside on the night of the count.</p></div>
+      <div class="reason step"><span class="ico" aria-hidden="true">🏙️</span><h3>It's our own community</h3><p>These aren't strangers far away. They're <b><span data-num="totalPeople"></span> neighbors</b> in our city, including <b><span data-num="children"></span> kids</b>, and the number is still going up.</p></div>
+      <div class="reason step"><span class="ico" aria-hidden="true">💬</span><h3>People need more than clothes</h3><p>Being unhoused can make you feel invisible. A personal note shows someone that a real person thought about them and cares.</p></div>
+    </div>
+    <p class="promise step">We can't end homelessness in one semester. But we can make sure someone's winter is a little warmer, and a little less lonely.</p>
+    <aside class="notes">This is the heart of the presentation, so slow down. Press Next to reveal each reason, then the final line. Connect it to us: we live, go to school and work in Metro Detroit, so this is happening in our own backyard. If anyone in the group has a personal connection or a moment that made them care, this is the place to share it.</aside>
+  </section>
+
+  <!-- 6. LAYER UP GAME -->
   <section class="slide" data-speaker="Lamar" data-enter="game">
     <p class="eyebrow">Let's layer up</p>
     <h2 style="font-size:44px">What does one person need to get through winter?</h2>
@@ -350,7 +366,7 @@ ol.src span { color: var(--muted); }
     <aside class="notes">Invite someone from the audience to pick items, or click them yourself. Read each fact out loud. When all 8 layers are on, there's a confetti moment. Point out that socks are one of the most requested items at shelters.</aside>
   </section>
 
-  <!-- 6. MISSION + JOURNEY -->
+  <!-- 7. MISSION + JOURNEY -->
   <section class="slide" data-speaker="Lamar">
     <p class="eyebrow">Our mission</p>
     <h2>The journey of a layer</h2>
@@ -368,28 +384,20 @@ ol.src span { color: var(--muted); }
     <aside class="notes">Press Next to reveal each step one at a time; the heart moves along the line. Explain the mission in your own words. The note is what makes us different from a regular clothing drive.</aside>
   </section>
 
-  <!-- 7. NOTE DEMO -->
+  <!-- 8. WHY A NOTE -->
   <section class="slide" data-speaker="Lamar">
     <p class="eyebrow">What makes us different</p>
-    <h2>Every item comes with a note.</h2>
-    <div class="note-demo">
-      <div style="display:grid;gap:14px">
-        <label for="note-in" class="muted" style="font-size:18px">Type a note (or pick an example) and watch the card:</label>
-        <textarea id="note-in" maxlength="160" placeholder="Stay warm out there..."></textarea>
-        <div class="chips" id="chips"></div>
-      </div>
-      <div class="card-wrap">
-        <div class="paper" id="paper">
-          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg>
-          <p class="hand" id="paper-text">Stay warm out there. Someone in Detroit is rooting for you.</p>
-          <p class="sig">— a neighbor</p>
-        </div>
-      </div>
+    <h2>A coat keeps you warm. A note reminds you that you matter.</h2>
+    <div class="fan">
+      <div class="paper" style="--r:-4deg;--i:0"><p class="hand">Stay warm out there. Someone in Detroit is rooting for you.</p><p class="sig">— Maya</p></div>
+      <div class="paper" style="--r:2deg;--i:1"><p class="hand">You matter, and this city is better with you in it.</p><p class="sig">— a neighbor</p></div>
+      <div class="paper" style="--r:-1deg;--i:2"><p class="hand">From one Detroiter to another: we look out for each other here.</p><p class="sig">— Chris</p></div>
     </div>
-    <aside class="notes">Ask a classmate to suggest a note and type it live. Explain the note rules: keep it warm and simple, no religious or political messages, no personal contact info. Our team reads every note before it's printed.</aside>
+    <p class="muted" style="font-size:20px;text-align:center">Every item we hand out has a note like these tucked inside, written by the person who donated it.</p>
+    <aside class="notes">Explain why the note matters: being unhoused can make people feel invisible, and a short personal message tells them someone sees them. Note rules: keep it warm and simple, no religious or political messages, no personal contact info. Our team reads every note before it goes into an item.</aside>
   </section>
 
-  <!-- 8. SHELTERS -->
+  <!-- 9. SHELTERS -->
   <section class="slide" data-speaker="Oliver">
     <p class="eyebrow">Where donations go</p>
     <h2>Detroit's largest emergency shelters</h2>
@@ -398,7 +406,7 @@ ol.src span { color: var(--muted); }
     <aside class="notes">These are the shelters we plan to deliver to, sized by emergency beds. Detroit Rescue Mission is the largest with 569. COTS serves families only. Covenant House serves young people.</aside>
   </section>
 
-  <!-- 9. HOW TO HELP -->
+  <!-- 10. HOW TO HELP -->
   <section class="slide" data-speaker="Lenny">
     <p class="eyebrow">How you can help</p>
     <h2>Four ways to add a layer</h2>
@@ -411,7 +419,7 @@ ol.src span { color: var(--muted); }
     <aside class="notes">Press Next to reveal each way to help. Mention our goal on the website: <span data-info="goal"></span> items this winter.</aside>
   </section>
 
-  <!-- 10. WEBSITE + QR -->
+  <!-- 11. WEBSITE + QR -->
   <section class="slide" data-speaker="Dario">
     <div class="qr-slide">
       <div style="display:grid;gap:22px">
@@ -429,7 +437,7 @@ ol.src span { color: var(--muted); }
     <aside class="notes">Give the class 30 seconds to scan and donate. Keep the website open on another tab to show notes dropping onto the Wall of Warmth live. Mention the falling snow, the charts and the help hotline.</aside>
   </section>
 
-  <!-- 11. TEAM -->
+  <!-- 12. TEAM -->
   <section class="slide" data-speaker="Lenny">
     <p class="eyebrow">Our team</p>
     <h2>Who did what <span class="muted" style="font-size:24px;font-family:var(--body)">(click a card)</span></h2>
@@ -443,7 +451,7 @@ ol.src span { color: var(--muted); }
     <aside class="notes">Each person flips their own card and says one sentence about their part.</aside>
   </section>
 
-  <!-- 12. SOURCES -->
+  <!-- 13. SOURCES -->
   <section class="slide" data-speaker="Oliver">
     <p class="eyebrow">Our research</p>
     <h2>Sources</h2>
@@ -451,7 +459,7 @@ ol.src span { color: var(--muted); }
     <aside class="notes">Briefly mention that we used at least 8 sources, mostly HAND, the City of Detroit and local news.</aside>
   </section>
 
-  <!-- 13. THANK YOU -->
+  <!-- 14. THANK YOU -->
   <section class="slide end" data-speaker="Everyone" data-enter="party">
     <svg class="logo" viewBox="0 0 120 120" aria-hidden="true" style="width:120px;height:120px"><use href="#mark"/></svg>
     <h1>Thank you!</h1>
@@ -523,13 +531,6 @@ const LAYERS = [
   ["boots", "Boots", "🥾", "Waterproof boots keep feet dry through Detroit slush."],
   ["blankets", "Blanket", "🛏️", "For long nights outside or in a car, when there's no bed available."],
 ];
-const NOTE_EXAMPLES = [
-  "Stay warm out there. Someone in Detroit is rooting for you.",
-  "You matter, and this city is better with you in it.",
-  "I picked the brightest hat I could find. Wishing you warm days ahead!",
-  "From one Detroiter to another: we look out for each other here.",
-];
-
 // =====================================================================
 // Below here is the code that runs the presentation.
 // =====================================================================
@@ -544,6 +545,7 @@ let current = 0;
 INFO.siteUrlShort = INFO.siteUrl.replace(/^https?:\/\//, "");
 $$("[data-info]").forEach((n) => { n.textContent = INFO[n.dataset.info] ?? ""; });
 $$("[data-count]").forEach((n) => { n.textContent = fmt(INFO[n.dataset.count]); });
+$$("[data-num]").forEach((n) => { n.textContent = fmt(INFO[n.dataset.num]); });  // numbers inside sentences
 $("#sources").replaceChildren(...INFO.sources.map(([t, u]) => {
   const li = document.createElement("li"); li.textContent = t;
   if (u) { const s = document.createElement("span"); s.textContent = " · " + u; li.append(s); }
@@ -616,18 +618,6 @@ LAYERS.forEach(([key, label, emo, why]) => {
     if (n === LAYERS.length) { fact.textContent = "Fully layered! That's what one donation package can do."; burst(0.3, 0.5); }
   });
   items.insertBefore(b, fact);
-});
-
-// ---- Note demo ----
-const noteIn = $("#note-in"), paperText = $("#paper-text"), paper = $("#paper");
-function setNote(text) {
-  paperText.textContent = text.trim() || "Stay warm out there. Someone in Detroit is rooting for you.";
-}
-noteIn.addEventListener("input", () => setNote(noteIn.value));
-NOTE_EXAMPLES.forEach((t) => {
-  const c = document.createElement("button"); c.className = "chip"; c.textContent = t.length > 34 ? t.slice(0, 32) + "…" : t;
-  c.addEventListener("click", () => { noteIn.value = t; setNote(t); paper.classList.remove("pop"); void paper.offsetWidth; paper.classList.add("pop"); });
-  $("#chips").append(c);
 });
 
 // ---- Team flip cards ----
