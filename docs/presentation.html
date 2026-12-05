@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layers of Kindness Presentation</title>
+<link rel="icon" href="logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&family=Caveat:wght@600&display=swap">
+<!--
+  =====================================================================
+  LAYERS OF KINDNESS - INTERACTIVE PRESENTATION (COMA 105)
+  =====================================================================
+  HOW TO PRESENT
+    Right arrow / Space / clicker  = next      Left arrow = back
+    N = speaker notes    F = full screen    Home = first slide
+    On a phone or tablet: swipe left/right.
+
+  HOW TO EDIT
+    * Numbers and links: change the INFO block in the <script> near the
+      bottom of this file. Every slide that shows a number reads it from there.
+    * Slide text: each slide is a <section class="slide"> below. Edit the
+      words directly. Speaker notes are in <aside class="notes">.
+    * Who presents each slide: the data-speaker="..." attribute.
+    * Add a slide: copy a whole <section class="slide">...</section> block.
+  =====================================================================
+-->
+<style>
+/* One committed look: a dark winter-night stage with the logo's warm colors. */
+:root {
+  --night: #141A2E; --stage: #1B2238; --card: #232B47; --line: #364066;
+  --text: #F4EFE6; --muted: #B4BAC9;
+  --red: #E0603F; --orange: #E8913F; --gold: #F2BE4A;
+  --blue: #6F95E0;  /* chart color, validated against --card for color-blind separation */
+  --display: "Fraunces", Georgia, serif; --body: "Inter", Arial, sans-serif; --hand: "Caveat", "Segoe Print", cursive;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--night); color: var(--text); font-family: var(--body); overflow: hidden; }
+button { font: inherit; color: inherit; }
+#snow, #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#confetti { z-index: 50; }
+
+/* The 16:9 stage is drawn at 1280x720 and scaled to fit any screen. */
+#viewport { position: fixed; inset: 0 0 56px 0; overflow: hidden; }
+#stage { width: 1280px; height: 720px; position: absolute; left: 50%; top: 50%; transform-origin: center; }
+.slide { position: absolute; inset: 0; padding: 64px 80px; display: flex; flex-direction: column; gap: 22px;
+  background: radial-gradient(1200px 600px at 85% -10%, rgba(242,190,74,.10), transparent 60%), var(--stage);
+  border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.45); opacity: 0; visibility: hidden;
+  transform: translateX(40px) scale(.98); transition: opacity .5s ease, transform .5s ease, visibility 0s .5s; overflow: hidden; }
+.slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity .5s ease, transform .5s ease; }
+.slide.before { transform: translateX(-40px) scale(.98); }
+.slide aside.notes { display: none; }
+
+h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: 84px; } h2 { font-size: 52px; } h3 { font-size: 26px; }
+p { margin: 0; }
+.eyebrow { font-size: 18px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+.lead { font-size: 26px; line-height: 1.45; color: var(--muted); max-width: 900px; }
+.muted { color: var(--muted); }
+.source { font-size: 15px; color: var(--muted); margin-top: auto; }
+.accent { color: var(--gold); }
+.speaker { position: absolute; top: 22px; right: 28px; font-size: 14px; color: var(--muted); background: rgba(255,255,255,.06); padding: 4px 12px; border-radius: 999px; }
+.btn { background: var(--red); border: 0; border-radius: 999px; padding: 12px 24px; font-weight: 700; cursor: pointer; color: #fff; }
+.btn.ghost { background: transparent; border: 2px solid var(--line); color: var(--text); }
+.btn:focus-visible, .opt:focus-visible, .item:focus-visible, .flip:focus-visible, .chip:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Step-by-step reveals ("builds") */
+.step { opacity: 0; transform: translateY(16px); transition: opacity .45s ease, transform .45s ease; }
+.step.shown { opacity: 1; transform: none; }
+
+/* Logo */
+.logo { width: 150px; height: 150px; }
+.lk-red { fill: var(--red); } .lk-orange { fill: var(--orange); } .lk-gold { fill: var(--gold); } .lk-gap { fill: var(--stage); }
+.slide.active .ly { animation: layer-in .8s cubic-bezier(.2,.8,.2,1) both; }
+.slide.active .ly2 { animation-delay: .25s; } .slide.active .ly3 { animation-delay: .5s; }
+.slide.active .flake { transform-box: fill-box; transform-origin: center; animation: spin-in 1.2s .7s ease-out both; }
+@keyframes layer-in { from { transform: translateX(-120px); } to { transform: none; } }
+@keyframes spin-in { from { transform: rotate(-200deg) scale(.1); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* Title slide */
+.title-slide { justify-content: center; }
+.title-row { display: flex; align-items: center; gap: 36px; }
+.title-slide h1 { font-size: 96px; }
+.team-line { font-size: 22px; color: var(--muted); }
+
+/* Quiz */
+.opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 900px; }
+.opt { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 22px 26px; font-size: 30px; font-weight: 700; text-align: left; cursor: pointer; display: flex; gap: 16px; align-items: center; transition: transform .2s, border-color .2s, opacity .3s, background .3s; }
+.opt:hover { transform: translateY(-3px); border-color: var(--gold); }
+.opt .k { width: 40px; height: 40px; border-radius: 50%; background: var(--line); display: grid; place-items: center; font-size: 18px; flex: none; }
+.quiz.done .opt { opacity: .35; cursor: default; transform: none; }
+.quiz.done .opt.right { opacity: 1; background: color-mix(in srgb, var(--gold) 22%, var(--card)); border-color: var(--gold); }
+.quiz.done .opt.picked:not(.right) { opacity: .6; border-color: var(--red); }
+.reveal { display: flex; align-items: baseline; gap: 22px; }
+.reveal .big { font: 700 120px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+
+/* Stat cards */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.stat { background: var(--card); border-radius: 18px; padding: 26px 22px; border-top: 6px solid var(--red); display: grid; gap: 10px; align-content: start; }
+.stat strong { font: 700 64px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+.stat p { font-size: 20px; line-height: 1.35; }
+
+/* Charts */
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.chart { background: var(--card); border-radius: 18px; padding: 24px 26px; display: grid; gap: 14px; align-content: start; }
+.chart h3 { font-size: 24px; }
+.legend { display: flex; gap: 18px; font-size: 16px; color: var(--muted); flex-wrap: wrap; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+.bars { display: grid; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: 96px 1fr 76px; gap: 12px; align-items: center; font-size: 18px; font-variant-numeric: tabular-nums; }
+.bar-row .val { text-align: right; font-weight: 700; }
+.track { display: flex; gap: 2px; height: 28px; }
+.seg { height: 100%; transform-origin: left; }
+.seg:first-child { border-radius: 4px 0 0 4px; } .seg:last-child { border-radius: 0 4px 4px 0; } .seg:only-child { border-radius: 4px; }
+.seg.shel { background: var(--blue); } .seg.out { background: var(--red); } .seg.none { border: 2px dashed var(--line); background: transparent; }
+.seg.hi { background: var(--red); } .seg.mute { background: #4A5478; } .seg.gold { background: var(--gold); }
+.slide.active .seg { animation: grow 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 70ms + .2s); }
+@keyframes grow { from { transform: scaleX(0); } }
+
+/* Layer-up game */
+.game { display: grid; grid-template-columns: 330px 1fr; gap: 36px; flex: 1; min-height: 0; }
+.figure-box { background: var(--card); border-radius: 18px; display: grid; place-items: center; position: relative; }
+.figure-box svg { width: 260px; height: auto; }
+.wear { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity .35s, transform .45s cubic-bezier(.2,.9,.3,1.4); }
+.wear.on { opacity: 1; transform: none; }
+.layer-count { position: absolute; top: 14px; left: 18px; font-weight: 700; color: var(--gold); font-size: 18px; }
+.items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-content: start; }
+.item { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; text-align: left; display: grid; gap: 6px; transition: border-color .2s, transform .2s, background .2s; }
+.item:hover { transform: translateY(-3px); border-color: var(--gold); }
+.item b { font-size: 19px; } .item .ico { font-size: 26px; line-height: 30px; height: 30px; }
+.item.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
+.fact { grid-column: 1 / -1; background: rgba(255,255,255,.05); border-left: 5px solid var(--gold); border-radius: 10px; padding: 16px 20px; font-size: 21px; line-height: 1.4; min-height: 90px; }
+
+/* Journey */
+.journey { position: relative; margin-top: 30px; padding-top: 50px; }
+.j-line { position: absolute; top: 72px; left: 10%; right: 10%; height: 6px; background: var(--line); border-radius: 6px; }
+.j-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, var(--red), var(--orange), var(--gold)); border-radius: 6px; transition: width .6s ease; }
+.j-heart { position: absolute; top: -50px; left: calc(var(--p, 0) * 100%); width: 44px; height: 44px; transform: translateX(-50%); transition: left .6s ease; }
+.j-stops { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; position: relative; }
+.j-stop { display: grid; justify-items: center; text-align: center; gap: 10px; align-content: start; }
+.j-dot { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 20px; background: var(--card); border: 4px solid var(--line); position: relative; transition: background .4s, border-color .4s, color .4s; }
+.j-stop.shown .j-dot { background: var(--gold); border-color: var(--gold); color: #1B2238; }
+.j-stop h3 { font-size: 24px; } .j-stop p { font-size: 18px; color: var(--muted); line-height: 1.35; }
+
+/* Note demo */
+.note-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; flex: 1; }
+.note-demo textarea { width: 100%; height: 170px; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 16px; color: var(--text); font: 22px/1.4 var(--body); resize: none; }
+.note-demo textarea:focus { outline: none; border-color: var(--gold); }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip { background: transparent; border: 2px dashed var(--orange); border-radius: 999px; padding: 8px 16px; cursor: pointer; font-size: 16px; }
+.card-wrap { perspective: 900px; display: grid; place-items: center; }
+.paper { width: 460px; min-height: 290px; background: #FFFDF7; color: #2B2B2B; border-radius: 6px; padding: 34px 36px; transform: rotate(-3deg); box-shadow: 0 20px 40px rgba(0,0,0,.4); position: relative; display: grid; gap: 14px; align-content: start; }
+.paper::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: linear-gradient(90deg, var(--red) 33%, var(--orange) 33% 66%, var(--gold) 66%); border-radius: 6px 6px 0 0; }
+.paper .hand { padding-right: 56px; font: 600 34px/1.25 var(--hand); color: #1F2A44; overflow-wrap: anywhere; min-height: 130px; }
+.paper .sig { font: 600 28px var(--hand); color: #C8472D; text-align: right; }
+.paper .stamp { position: absolute; right: 24px; top: 26px; width: 54px; height: 54px; opacity: .9; }
+.paper.pop { animation: pop .35s ease; }
+@keyframes pop { 50% { transform: rotate(-3deg) scale(1.03); } }
+
+/* Shelters */
+.shelter-bars .bar-row { grid-template-columns: 380px 1fr 70px; font-size: 20px; }
+
+/* Help grid */
+.help { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.help div { background: var(--card); border-radius: 18px; padding: 26px; display: grid; gap: 10px; align-content: start; }
+.help .n { font: 700 46px/1 var(--display); color: var(--gold); }
+.help h3 { font-size: 26px; } .help p { font-size: 18px; color: var(--muted); line-height: 1.4; }
+
+/* QR slide */
+.qr-slide { display: grid; grid-template-columns: 1fr 380px; gap: 50px; align-items: center; flex: 1; }
+.qr-card { background: #fff; border-radius: 22px; padding: 22px; display: grid; gap: 10px; justify-items: center; box-shadow: 0 0 0 8px rgba(242,190,74,.25); }
+.qr-card svg { width: 320px; height: 320px; }
+.qr-card p { color: #333; font-size: 16px; overflow-wrap: anywhere; text-align: center; }
+.slide.active .qr-card { animation: glow 2.4s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 0 0 16px rgba(242,190,74,.12); } }
+ul.ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; font-size: 24px; }
+ul.ticks li::before { content: "✓"; color: var(--gold); font-weight: 700; margin-right: 12px; }
+
+/* Team flip cards */
+.team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; flex: 1; max-height: 420px; }
+.flip { perspective: 1000px; background: none; border: 0; padding: 0; cursor: pointer; }
+.flip-in { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.3,.8,.3,1); transform-style: preserve-3d; }
+.flip.on .flip-in { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 26px; display: grid; gap: 12px; align-content: center; justify-items: center; text-align: center; background: var(--card); }
+.face.back { transform: rotateY(180deg); background: linear-gradient(160deg, var(--red), var(--orange)); }
+.avatar { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 700 44px var(--display); background: var(--gold); color: #1B2238; }
+.face h3 { font-size: 26px; } .face p { font-size: 18px; line-height: 1.4; }
+.face small { color: var(--muted); font-size: 14px; }
+
+ol.src { margin: 0; padding-left: 1.2em; display: grid; gap: 14px; font-size: 24px; }
+ol.src span { color: var(--muted); }
+
+.end { justify-content: center; align-items: center; text-align: center; }
+.end h1 { font-size: 110px; }
+
+/* Bottom control bar (outside the stage so it never scales) */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 16px; background: rgba(10,13,25,.85); z-index: 40; }
+#bar .ctl { background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; cursor: pointer; font-size: 14px; color: var(--text); }
+#bar .ctl:hover { border-color: var(--gold); }
+#progress { flex: 1; height: 6px; background: var(--line); border-radius: 6px; overflow: hidden; }
+#progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--red), var(--orange), var(--gold)); transition: width .4s ease; }
+#count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 60px; text-align: right; }
+#notes-panel { position: fixed; left: 16px; right: 16px; bottom: 68px; max-height: 34vh; overflow: auto; background: rgba(10,13,25,.95); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; z-index: 45; font-size: 17px; line-height: 1.5; }
+#notes-panel b { color: var(--gold); }
+[hidden] { display: none !important; }
+@media (max-width: 600px) { #bar .hide-sm { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #snow { display: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="heart"><path d="M50 90 C 22 70, 4 52, 4 32 C 4 17, 15 7, 29 7 C 39 7, 46 13, 50 21 C 54 13, 61 7, 71 7 C 85 7, 96 17, 96 32 C 96 52, 78 70, 50 90 Z"/></clipPath>
+    <symbol id="flake" viewBox="0 0 120 120">
+      <g stroke="#F4EFE6" fill="none" stroke-width="2.4" stroke-linecap="round">
+        <line x1="96" y1="20" x2="96" y2="8"/><line x1="96" y1="12.8" x2="93.45" y2="10.25"/><line x1="96" y1="12.8" x2="98.55" y2="10.25"/>
+        <line x1="96" y1="20" x2="106.39" y2="14"/><line x1="102.24" y1="16.4" x2="103.17" y2="12.92"/><line x1="102.24" y1="16.4" x2="105.71" y2="17.33"/>
+        <line x1="96" y1="20" x2="106.39" y2="26"/><line x1="102.24" y1="23.6" x2="105.71" y2="22.67"/><line x1="102.24" y1="23.6" x2="103.17" y2="27.08"/>
+        <line x1="96" y1="20" x2="96" y2="32"/><line x1="96" y1="27.2" x2="98.55" y2="29.75"/><line x1="96" y1="27.2" x2="93.45" y2="29.75"/>
+        <line x1="96" y1="20" x2="85.61" y2="26"/><line x1="89.76" y1="23.6" x2="88.83" y2="27.08"/><line x1="89.76" y1="23.6" x2="86.29" y2="22.67"/>
+        <line x1="96" y1="20" x2="85.61" y2="14"/><line x1="89.76" y1="16.4" x2="86.29" y2="17.33"/><line x1="89.76" y1="16.4" x2="88.83" y2="12.92"/>
+      </g>
+    </symbol>
+    <symbol id="mark" viewBox="0 0 120 120">
+      <g transform="translate(10 12)"><g clip-path="url(#heart)">
+        <rect class="lk-red" x="0" y="7" width="100" height="28.2"/><rect class="lk-orange" x="0" y="34.7" width="100" height="28.2"/>
+        <rect class="lk-gold" x="0" y="62.3" width="100" height="28.2"/>
+        <rect class="lk-gap" x="0" y="33.1" width="100" height="3.2"/><rect class="lk-gap" x="0" y="60.7" width="100" height="3.2"/>
+      </g></g>
+      <use href="#flake"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="viewport"><div id="stage">
+
+  <!-- 1. TITLE -->
+  <section class="slide title-slide" data-speaker="Lenny">
+    <div class="title-row">
+      <svg class="logo" viewBox="0 0 120 120" role="img" aria-label="Layers of Kindness logo">
+        <g transform="translate(10 12)"><g clip-path="url(#heart)">
+          <rect class="lk-red ly ly1" x="0" y="7" width="100" height="28.2"/>
+          <rect class="lk-orange ly ly2" x="0" y="34.7" width="100" height="28.2"/>
+          <rect class="lk-gold ly ly3" x="0" y="62.3" width="100" height="28.2"/>
+          <rect class="lk-gap" x="0" y="33.1" width="100" height="3.2"/><rect class="lk-gap" x="0" y="60.7" width="100" height="3.2"/>
+        </g></g>
+        <g class="flake"><use href="#flake"/></g>
+      </svg>
+      <div style="display:grid;gap:10px">
+        <p class="eyebrow">Warmth for Metro Detroit</p>
+        <h1>Layers of Kindness</h1>
+      </div>
+    </div>
+    <p class="lead">Winter clothing for our unhoused neighbors, with a personal note tucked into every item.</p>
+    <p class="team-line">Lenny Merro · Oliver Wiest · Lamar Gentry Jr. · Dario Brahimaj &nbsp;|&nbsp; COMA 105</p>
+    <aside class="notes">Welcome everyone. Introduce the group by name. One-line pitch: we're a Metro Detroit nonprofit that collects winter clothing for people experiencing homelessness, and every item comes with a handwritten-style note from the person who gave it.</aside>
+  </section>
+
+  <!-- 2. QUIZ -->
+  <section class="slide" data-speaker="Oliver" data-enter="quiz">
+    <p class="eyebrow">Quick question</p>
+    <h2>On one night last January, how many people in Detroit had no home?</h2>
+    <div class="quiz" id="quiz">
+      <div class="opts">
+        <button class="opt" data-v="500"><span class="k">1</span>About 500</button>
+        <button class="opt" data-v="1000"><span class="k">2</span>About 1,000</button>
+        <button class="opt right" data-v="1900"><span class="k">3</span>About 1,900</button>
+        <button class="opt" data-v="5000"><span class="k">4</span>About 5,000</button>
+      </div>
+    </div>
+    <div class="reveal" id="quiz-reveal" hidden>
+      <span class="big" data-count="totalPeople">0</span>
+      <p class="lead">people, counted on <span data-info="countDate"></span>. That's <b class="accent" data-info="changeFromLastYear"></b> from the year before.</p>
+    </div>
+    <p class="muted" id="quiz-hint">Ask the audience to vote with their hands, then click an answer (or press 1-4).</p>
+    <aside class="notes">Ask the class to raise hands for each option. Then click the answer. The real number counts up on screen. Pause and let it land.</aside>
+  </section>
+
+  <!-- 3. THE PROBLEM -->
+  <section class="slide" data-speaker="Oliver">
+    <p class="eyebrow">The problem</p>
+    <h2>Behind every number is a person facing a Detroit winter.</h2>
+    <div class="stats">
+      <div class="stat"><strong data-count="totalPeople">0</strong><p>people experiencing homelessness on one night</p></div>
+      <div class="stat"><strong data-count="children">0</strong><p>of them were children under 18</p></div>
+      <div class="stat"><strong data-count="unsheltered">0</strong><p>were outside, in cars or in buildings not meant for living</p></div>
+      <div class="stat"><strong data-count="seniors">0</strong><p>were adults age 65 or older</p></div>
+    </div>
+    <p class="source">Source: <span data-info="mainSource"></span></p>
+    <aside class="notes">Walk through each number. Emphasize that 475 were children. Point out that 181 people had no shelter at all on one of the coldest nights of the year.</aside>
+  </section>
+
+  <!-- 4. CHARTS -->
+  <section class="slide" data-speaker="Oliver">
+    <p class="eyebrow">The data</p>
+    <h2>The number is going up, and kids are the biggest group.</h2>
+    <div class="charts">
+      <div class="chart">
+        <h3>People counted on one January night</h3>
+        <div class="legend"><span><i style="background:var(--blue)"></i>In a shelter or program</span><span><i style="background:var(--red)"></i>Outside, no shelter</span></div>
+        <div class="bars" id="year-bars"></div>
+        <p class="muted" style="font-size:15px">* 2025: only shelters were counted (HUD counts outside every other year).</p>
+      </div>
+      <div class="chart">
+        <h3>Ages of the people counted in 2026</h3>
+        <div class="bars" id="age-bars"></div>
+      </div>
+    </div>
+    <p class="source">Sources: HAND Point-in-Time Counts 2025-2026; 2024 from HUD via Transparent Homeless Data.</p>
+    <aside class="notes">Left chart: total went from 1,725 in 2024 to 1,904 in 2026. Right chart: under-18 is the largest single age group, 478 people. That's why we also collect kids' sizes.</aside>
+  </section>
+
+  <!-- 5. LAYER UP GAME -->
+  <section class="slide" data-speaker="Lamar" data-enter="game">
+    <p class="eyebrow">Let's layer up</p>
+    <h2 style="font-size:44px">What does one person need to get through winter?</h2>
+    <div class="game">
+      <div class="figure-box">
+        <span class="layer-count" id="layer-count">0 / 8 layers</span>
+        <svg viewBox="0 0 200 320" aria-label="A person getting dressed in winter layers">
+          <g class="wear" data-w="blankets"><path d="M30 120 Q100 96 170 120 L176 236 Q100 252 24 236 Z" fill="#7C5CC4" opacity=".82"/><path d="M30 150 Q100 128 172 150" stroke="#F4EFE6" stroke-width="3" fill="none" opacity=".6"/></g>
+          <!-- base person -->
+          <circle cx="100" cy="52" r="26" fill="#E9C9A8"/>
+          <rect x="70" y="80" width="60" height="110" rx="20" fill="#5B6481"/>
+          <rect x="44" y="86" width="22" height="90" rx="11" fill="#5B6481"/>
+          <rect x="134" y="86" width="22" height="90" rx="11" fill="#5B6481"/>
+          <rect x="74" y="186" width="22" height="100" rx="10" fill="#4A5270"/>
+          <rect x="104" y="186" width="22" height="100" rx="10" fill="#4A5270"/>
+          <!-- layers (each appears when its item is picked) -->
+          <g class="wear" data-w="thermals"><rect x="72" y="84" width="56" height="104" rx="18" fill="#9AA6C8"/><rect x="76" y="188" width="18" height="92" rx="8" fill="#9AA6C8"/><rect x="106" y="188" width="18" height="92" rx="8" fill="#9AA6C8"/></g>
+          <g class="wear" data-w="coats"><path d="M64 84 Q100 72 136 84 L142 200 L58 200 Z" fill="#E0603F"/><rect x="40" y="86" width="28" height="96" rx="13" fill="#E0603F"/><rect x="132" y="86" width="28" height="96" rx="13" fill="#E0603F"/><line x1="100" y1="80" x2="100" y2="200" stroke="#9B3A23" stroke-width="3"/></g>
+          <g class="wear" data-w="scarves"><rect x="74" y="74" width="52" height="16" rx="8" fill="#F2BE4A"/><rect x="104" y="82" width="14" height="44" rx="6" fill="#F2BE4A"/></g>
+          <g class="wear" data-w="hats"><path d="M72 46 Q100 6 128 46 Z" fill="#6F95E0"/><rect x="70" y="40" width="60" height="12" rx="6" fill="#4A72C0"/><circle cx="100" cy="14" r="8" fill="#F4EFE6"/></g>
+          <g class="wear" data-w="gloves"><circle cx="54" cy="184" r="13" fill="#E8913F"/><circle cx="146" cy="184" r="13" fill="#E8913F"/></g>
+          <g class="wear" data-w="socks"><rect x="74" y="266" width="22" height="20" rx="6" fill="#F4EFE6"/><rect x="104" y="266" width="22" height="20" rx="6" fill="#F4EFE6"/></g>
+          <g class="wear" data-w="boots"><path d="M70 272 h28 v26 h-38 q0 -10 10 -10 z" fill="#3B2A22"/><path d="M102 272 h28 v16 q10 0 10 10 h-38 z" fill="#3B2A22"/></g>
+        </svg>
+      </div>
+      <div class="items" id="items">
+        <p class="fact" id="fact">Click each item to add a layer. Each one shows why it matters.</p>
+      </div>
+    </div>
+    <aside class="notes">Invite someone from the audience to pick items, or click them yourself. Read each fact out loud. When all 8 layers are on, there's a confetti moment. Point out that socks are one of the most requested items at shelters.</aside>
+  </section>
+
+  <!-- 6. MISSION + JOURNEY -->
+  <section class="slide" data-speaker="Lamar">
+    <p class="eyebrow">Our mission</p>
+    <h2>The journey of a layer</h2>
+    <p class="lead">Warm clothing for people experiencing homelessness in Metro Detroit, with a personal note so they know someone in their community cares.</p>
+    <div class="journey" id="journey">
+      <div class="j-line"><span class="j-fill"></span><svg class="j-heart" viewBox="0 0 120 120"><use href="#mark"/></svg></div>
+      <ol class="j-stops">
+        <li class="j-stop step"><span class="j-dot">1</span><h3>You pledge a layer</h3><p>A coat, hat, gloves, socks...</p></li>
+        <li class="j-stop step"><span class="j-dot">2</span><h3>You write a note</h3><p>A few kind words on a card</p></li>
+        <li class="j-stop step"><span class="j-dot">3</span><h3>We sort and pack</h3><p>By size and type, a note in every item</p></li>
+        <li class="j-stop step"><span class="j-dot">4</span><h3>Delivered to a shelter</h3><p>Detroit emergency shelters</p></li>
+        <li class="j-stop step"><span class="j-dot">5</span><h3>Someone stays warm</h3><p>And knows a neighbor cared</p></li>
+      </ol>
+    </div>
+    <aside class="notes">Press Next to reveal each step one at a time; the heart moves along the line. Explain the mission in your own words. The note is what makes us different from a regular clothing drive.</aside>
+  </section>
+
+  <!-- 7. NOTE DEMO -->
+  <section class="slide" data-speaker="Lamar">
+    <p class="eyebrow">What makes us different</p>
+    <h2>Every item comes with a note.</h2>
+    <div class="note-demo">
+      <div style="display:grid;gap:14px">
+        <label for="note-in" class="muted" style="font-size:18px">Type a note (or pick an example) and watch the card:</label>
+        <textarea id="note-in" maxlength="160" placeholder="Stay warm out there..."></textarea>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="card-wrap">
+        <div class="paper" id="paper">
+          <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true"><use href="#mark"/></svg>
+          <p class="hand" id="paper-text">Stay warm out there. Someone in Detroit is rooting for you.</p>
+          <p class="sig">— a neighbor</p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">Ask a classmate to suggest a note and type it live. Explain the note rules: keep it warm and simple, no religious or political messages, no personal contact info. Our team reads every note before it's printed.</aside>
+  </section>
+
+  <!-- 8. SHELTERS -->
+  <section class="slide" data-speaker="Oliver">
+    <p class="eyebrow">Where donations go</p>
+    <h2>Detroit's largest emergency shelters</h2>
+    <div class="chart shelter-bars"><div class="bars" id="shelter-bars"></div></div>
+    <p class="source">Emergency beds from the 2026 Detroit Housing Inventory Count (HAND). We plan to reach out to these shelters; they are not partners yet.</p>
+    <aside class="notes">These are the shelters we plan to deliver to, sized by emergency beds. Detroit Rescue Mission is the largest with 569. COTS serves families only. Covenant House serves young people.</aside>
+  </section>
+
+  <!-- 9. HOW TO HELP -->
+  <section class="slide" data-speaker="Lenny">
+    <p class="eyebrow">How you can help</p>
+    <h2>Four ways to add a layer</h2>
+    <div class="help">
+      <div class="step"><span class="n">1</span><h3>Donate</h3><p>Clean coats, hats, gloves, scarves, boots, blankets. Socks and underwear must be new.</p></div>
+      <div class="step"><span class="n">2</span><h3>Write a note</h3><p>Every pledge on our website includes a personal message.</p></div>
+      <div class="step"><span class="n">3</span><h3>Host a drive</h3><p>Put a box at your school, job or team for two weeks with a goal.</p></div>
+      <div class="step"><span class="n">4</span><h3>Share</h3><p>Send our website to friends and family. Every share is more layers.</p></div>
+    </div>
+    <aside class="notes">Press Next to reveal each way to help. Mention our goal on the website: <span data-info="goal"></span> items this winter.</aside>
+  </section>
+
+  <!-- 10. WEBSITE + QR -->
+  <section class="slide" data-speaker="Dario">
+    <div class="qr-slide">
+      <div style="display:grid;gap:22px">
+        <p class="eyebrow">Take out your phone</p>
+        <h2>Scan to donate a layer, live, right now.</h2>
+        <ul class="ticks">
+          <li>Pledge items and write your note</li>
+          <li>Watch it appear on the Wall of Warmth</li>
+          <li>See the Detroit data and our shelter list</li>
+          <li>Help info for anyone who needs shelter tonight</li>
+        </ul>
+      </div>
+      <div class="qr-card"><div id="qr"></div><p data-info="siteUrlShort"></p></div>
+    </div>
+    <aside class="notes">Give the class 30 seconds to scan and donate. Keep the website open on another tab to show notes dropping onto the Wall of Warmth live. Mention the falling snow, the charts and the help hotline.</aside>
+  </section>
+
+  <!-- 11. TEAM -->
+  <section class="slide" data-speaker="Lenny">
+    <p class="eyebrow">Our team</p>
+    <h2>Who did what <span class="muted" style="font-size:24px;font-family:var(--body)">(click a card)</span></h2>
+    <div class="team">
+      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">L</div><h3>Lenny Merro</h3><small>Click to flip</small></div><div class="face back"><h3>Project Overlook</h3><p>Kept the project on track and formatted the presentation.</p></div></div></button>
+      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">O</div><h3>Oliver Wiest</h3><small>Click to flip</small></div><div class="face back"><h3>Research</h3><p>Presentation info and compiling our sources.</p></div></div></button>
+      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">L</div><h3>Lamar Gentry Jr.</h3><small>Click to flip</small></div><div class="face back"><h3>Essay Writer</h3><p>Wrote our group essay and submitted it on Blackboard.</p></div></div></button>
+      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">D</div><h3>Dario Brahimaj</h3><small>Click to flip</small></div><div class="face back"><h3>Website & Design</h3><p>Built the website and designed the presentation.</p></div></div></button>
+    </div>
+    <p class="muted" style="font-size:18px">We stayed in touch through a group text and email thread, and practiced together outside class and on Zoom.</p>
+    <aside class="notes">Each person flips their own card and says one sentence about their part.</aside>
+  </section>
+
+  <!-- 12. SOURCES -->
+  <section class="slide" data-speaker="Oliver">
+    <p class="eyebrow">Our research</p>
+    <h2>Sources</h2>
+    <ol class="src" id="sources"></ol>
+    <aside class="notes">Briefly mention that we used at least 8 sources, mostly HAND, the City of Detroit and local news.</aside>
+  </section>
+
+  <!-- 13. THANK YOU -->
+  <section class="slide end" data-speaker="Everyone" data-enter="party">
+    <svg class="logo" viewBox="0 0 120 120" aria-hidden="true" style="width:120px;height:120px"><use href="#mark"/></svg>
+    <h1>Thank you!</h1>
+    <p class="lead" style="text-align:center">Every layer you give comes with a little kindness.</p>
+    <p class="eyebrow" style="margin-top:20px">Questions?</p>
+    <aside class="notes">Thank the class and open it up for questions.</aside>
+  </section>
+
+</div></div>
+
+<div id="notes-panel" hidden></div>
+<nav id="bar" aria-label="Presentation controls">
+  <button class="ctl" id="prev" aria-label="Previous slide">◀</button>
+  <button class="ctl" id="next" aria-label="Next slide">▶</button>
+  <div id="progress"><span></span></div>
+  <span id="count"></span>
+  <button class="ctl hide-sm" id="notes-btn">Notes (N)</button>
+  <button class="ctl hide-sm" id="fs-btn">Full screen (F)</button>
+</nav>
+
+<script src="qrcode.js"></script>
+<script>
+// =====================================================================
+// INFO - update the numbers and links here. Slides read from this block.
+// =====================================================================
+const INFO = {
+  siteUrl: "https://layers-of-kindness.vercel.app",   // <- put your real Vercel link here
+  goal: "500",
+  countDate: "January 28, 2026",
+  totalPeople: 1904,
+  changeFromLastYear: "up 9%",
+  children: 475,
+  unsheltered: 181,
+  seniors: 135,
+  mainSource: "HAND 2026 Point-in-Time Count (Detroit, Hamtramck and Highland Park)",
+  // People counted each year: in shelter / outside (null = outside count not held)
+  years: [
+    { year: "2024", shelter: 1420, outside: 305 },
+    { year: "2025", shelter: 1442, outside: null },
+    { year: "2026", shelter: 1723, outside: 181 },
+  ],
+  ages: [["Under 18", 478], ["18-24", 161], ["25-34", 294], ["35-44", 324], ["45-54", 253], ["55-64", 259], ["65+", 135]],
+  shelters: [
+    ["Detroit Rescue Mission Ministries", 569], ["Cass Community Social Services", 309],
+    ["Neighborhood Service Organization", 235], ["COTS (families)", 107],
+    ["Pope Francis Center", 67], ["The Salvation Army", 55],
+    ["Covenant House Michigan (youth)", 45], ["Michigan Veterans Foundation", 25],
+  ],
+  sources: [
+    ["Homeless Action Network of Detroit (HAND): 2025 and 2026 Point-in-Time Counts", "handetroit.org/reports"],
+    ["HAND: 2026 Detroit Housing Inventory Count", "handetroit.org/reports"],
+    ["Transparent Homeless Data: Detroit, MI", "transparenthomelessdata.com"],
+    ["City of Detroit: homelessness and warming center updates", "detroitmi.gov"],
+    ["ClickOnDetroit: 2026 point-in-time count coverage", "clickondetroit.com"],
+    ["Planet Detroit: children experiencing homelessness", "planetdetroit.org"],
+    ["Volunteers of America: homelessness surge", "voa.org"],
+    ["Nonprofit Apparel: guidelines for what's needed", ""],
+  ],
+};
+
+// The 8 items for the "Layer up" game: [key, label, emoji, why it matters]
+const LAYERS = [
+  ["thermals", "Thermals", "👕", "A base layer traps body heat. Several thin layers keep you warmer than one thick one."],
+  ["coats", "Coat", "🧥", "The outer layer blocks wind, snow and rain. Adult sizes M to 3XL are needed most."],
+  ["scarves", "Scarf", "🧣", "Protects the face and neck from the wind, which makes cold feel much colder."],
+  ["hats", "Hat", "🧢", "Covers the ears, one of the first places frostbite sets in."],
+  ["gloves", "Gloves", "🧤", "Fingers are among the first body parts to get frostbite in freezing weather."],
+  ["socks", "Socks", "🧦", "One of the most requested items at shelters. Wet, cold feet lead to painful infections. Must be new."],
+  ["boots", "Boots", "🥾", "Waterproof boots keep feet dry through Detroit slush."],
+  ["blankets", "Blanket", "🛏️", "For long nights outside or in a car, when there's no bed available."],
+];
+const NOTE_EXAMPLES = [
+  "Stay warm out there. Someone in Detroit is rooting for you.",
+  "You matter, and this city is better with you in it.",
+  "I picked the brightest hat I could find. Wishing you warm days ahead!",
+  "From one Detroiter to another: we look out for each other here.",
+];
+
+// =====================================================================
+// Below here is the code that runs the presentation.
+// =====================================================================
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const fmt = (n) => Number(n).toLocaleString("en-US");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const slides = $$(".slide");
+let current = 0;
+
+// ---- Fill in INFO values ----
+INFO.siteUrlShort = INFO.siteUrl.replace(/^https?:\/\//, "");
+$$("[data-info]").forEach((n) => { n.textContent = INFO[n.dataset.info] ?? ""; });
+$$("[data-count]").forEach((n) => { n.textContent = fmt(INFO[n.dataset.count]); });
+$("#sources").replaceChildren(...INFO.sources.map(([t, u]) => {
+  const li = document.createElement("li"); li.textContent = t;
+  if (u) { const s = document.createElement("span"); s.textContent = " · " + u; li.append(s); }
+  return li;
+}));
+
+// ---- Charts ----
+function barRow(label, segs, value, max) {
+  const row = document.createElement("div"); row.className = "bar-row";
+  const l = document.createElement("span"); l.textContent = label;
+  const track = document.createElement("div"); track.className = "track";
+  segs.forEach((s, i) => { const d = document.createElement("div"); d.className = "seg " + s.cls; d.style.width = (s.v / max * 100) + "%"; d.style.setProperty("--i", s.i ?? i); track.append(d); });
+  const v = document.createElement("span"); v.className = "val"; v.textContent = value;
+  row.append(l, track, v); return row;
+}
+INFO.years.forEach((y, i) => {
+  const segs = [{ cls: "shel", v: y.shelter, i: i * 2 }];
+  segs.push(y.outside != null ? { cls: "out", v: y.outside, i: i * 2 + 1 } : { cls: "none", v: 260, i: i * 2 + 1 });
+  $("#year-bars").append(barRow(y.year, segs, y.outside != null ? fmt(y.shelter + y.outside) : fmt(y.shelter) + "*", 2000));
+});
+const ageMax = Math.max(...INFO.ages.map((a) => a[1]));
+INFO.ages.forEach(([a, n], i) => $("#age-bars").append(barRow(a, [{ cls: i === 0 ? "hi" : "mute", v: n, i }], fmt(n), ageMax)));
+const shMax = Math.max(...INFO.shelters.map((s) => s[1]));
+INFO.shelters.forEach(([s, n], i) => $("#shelter-bars").append(barRow(s, [{ cls: i === 0 ? "gold" : "shel", v: n, i }], fmt(n), shMax)));
+
+// ---- QR code ----
+if (typeof qrcode !== "undefined") {
+  const qr = qrcode(0, "M"); qr.addData(INFO.siteUrl); qr.make();
+  $("#qr").innerHTML = qr.createSvgTag({ cellSize: 8, margin: 1, scalable: true });
+}
+
+// ---- Count-up numbers ----
+function countUp(node, dur = 1500) {
+  const target = INFO[node.dataset.count];
+  if (calm) { node.textContent = fmt(target); return; }
+  const t0 = performance.now();
+  const step = (now) => {
+    const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+    node.textContent = fmt(Math.round(target * e));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+// ---- Quiz ----
+const quiz = $("#quiz");
+function answer(btn) {
+  if (quiz.classList.contains("done")) return;
+  btn.classList.add("picked"); quiz.classList.add("done");
+  $("#quiz-hint").hidden = true; $("#quiz-reveal").hidden = false;
+  countUp($("#quiz-reveal [data-count]"), 1800);
+  if (btn.classList.contains("right")) burst(0.5, 0.45);
+}
+$$(".opt", quiz).forEach((b) => b.addEventListener("click", () => answer(b)));
+
+// ---- Layer-up game ----
+const items = $("#items"), fact = $("#fact");
+LAYERS.forEach(([key, label, emo, why]) => {
+  const b = document.createElement("button"); b.className = "item"; b.dataset.k = key;
+  const i = document.createElement("span"); i.className = "ico"; i.textContent = emo;
+  const t = document.createElement("b"); t.textContent = label;
+  b.append(i, t);
+  b.addEventListener("click", () => {
+    const on = !b.classList.contains("on");
+    b.classList.toggle("on", on);
+    $(`.wear[data-w="${key}"]`).classList.toggle("on", on);
+    fact.textContent = on ? label + ": " + why : "Click each item to add a layer. Each one shows why it matters.";
+    const n = $$(".item.on").length;
+    $("#layer-count").textContent = n + " / " + LAYERS.length + " layers";
+    if (n === LAYERS.length) { fact.textContent = "Fully layered! That's what one donation package can do."; burst(0.3, 0.5); }
+  });
+  items.insertBefore(b, fact);
+});
+
+// ---- Note demo ----
+const noteIn = $("#note-in"), paperText = $("#paper-text"), paper = $("#paper");
+function setNote(text) {
+  paperText.textContent = text.trim() || "Stay warm out there. Someone in Detroit is rooting for you.";
+}
+noteIn.addEventListener("input", () => setNote(noteIn.value));
+NOTE_EXAMPLES.forEach((t) => {
+  const c = document.createElement("button"); c.className = "chip"; c.textContent = t.length > 34 ? t.slice(0, 32) + "…" : t;
+  c.addEventListener("click", () => { noteIn.value = t; setNote(t); paper.classList.remove("pop"); void paper.offsetWidth; paper.classList.add("pop"); });
+  $("#chips").append(c);
+});
+
+// ---- Team flip cards ----
+$$(".flip").forEach((f) => f.addEventListener("click", () => f.classList.toggle("on")));
+
+// ---- Journey: the heart follows the revealed steps ----
+function updateJourney(slide) {
+  const j = $("#journey", slide); if (!j) return;
+  const stops = $$(".j-stop", j), shown = stops.filter((s) => s.classList.contains("shown")).length;
+  j.style.setProperty("--p", shown <= 1 ? 0 : (shown - 1) / (stops.length - 1));
+}
+
+// ---- Navigation ----
+function show(i, fromBack = false) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => { s.classList.toggle("active", k === i); s.classList.toggle("before", k < i); });
+  current = i;
+  const s = slides[i];
+  // Coming back: show all builds. Going forward: start hidden.
+  $$(".step", s).forEach((st) => st.classList.toggle("shown", fromBack || calm));
+  updateJourney(s);
+  $$("[data-count]", s).forEach((n) => { if (!n.closest("#quiz-reveal")) countUp(n); });
+  if (s.dataset.enter === "party") setTimeout(() => { burst(0.25, 0.4); burst(0.75, 0.4); }, 300);
+  $("#progress span").style.width = ((i + 1) / slides.length * 100) + "%";
+  $("#count").textContent = (i + 1) + " / " + slides.length;
+  try { history.replaceState(null, "", "#s" + (i + 1)); } catch (e) {}
+  renderNotes();
+}
+function next() {
+  const s = slides[current], hidden = $$(".step:not(.shown)", s);
+  if (hidden.length) { hidden[0].classList.add("shown"); updateJourney(s); return; }
+  if (current < slides.length - 1) show(current + 1);
+}
+function prev() { if (current > 0) show(current - 1, true); }
+
+$("#next").addEventListener("click", next);
+$("#prev").addEventListener("click", prev);
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches("textarea, input")) { if (e.key === "Escape") e.target.blur(); return; }
+  const k = e.key;
+  if (["ArrowRight", "PageDown", " ", "Enter"].includes(k) && !(k === "Enter" && e.target.matches("button"))) { e.preventDefault(); next(); }
+  else if (["ArrowLeft", "PageUp", "Backspace"].includes(k)) { e.preventDefault(); prev(); }
+  else if (k === "Home") show(0);
+  else if (k === "End") show(slides.length - 1, true);
+  else if (k === "n" || k === "N") toggleNotes();
+  else if (k === "f" || k === "F") toggleFull();
+  else if (/^[1-4]$/.test(k) && slides[current].contains(quiz)) answer($$(".opt", quiz)[+k - 1]);
+});
+// Swipe on phones/tablets
+let tx = null;
+addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+addEventListener("touchend", (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) (dx < 0 ? next : prev)(); tx = null; });
+
+// ---- Speaker notes & full screen ----
+function renderNotes() {
+  const p = $("#notes-panel"); if (p.hidden) return;
+  const s = slides[current]; p.replaceChildren();
+  const b = document.createElement("b"); b.textContent = "Presenter: " + (s.dataset.speaker || "—") + "  ";
+  const t = document.createElement("span"); t.textContent = ($(".notes", s)?.textContent || "").trim();
+  p.append(b, t);
+}
+function toggleNotes() { const p = $("#notes-panel"); p.hidden = !p.hidden; renderNotes(); }
+function toggleFull() {
+  if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  else document.documentElement.requestFullscreen?.().catch(() => {});
+}
+$("#notes-btn").addEventListener("click", toggleNotes);
+$("#fs-btn").addEventListener("click", toggleFull);
+
+// ---- Scale the 1280x720 stage to fit the window ----
+function fit() {
+  const vp = $("#viewport"), w = vp.clientWidth - 24, h = vp.clientHeight - 24;
+  $("#stage").style.transform = "translate(-50%, -50%) scale(" + Math.min(w / 1280, h / 720) + ")";
+}
+addEventListener("resize", fit); fit();
+
+// ---- Falling snow ----
+(function () {
+  const c = $("#snow"); if (calm) return; const ctx = c.getContext("2d"); let w, h, f = [];
+  function size() { w = c.width = innerWidth; h = c.height = innerHeight;
+    f = Array.from({ length: Math.round(w * h / 12000) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: .8 + Math.random() * 2.4, s: .3 + Math.random() * .7, d: Math.random() * 6 })); }
+  function tick() { ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#F4EFE6";
+    for (const p of f) { p.y += p.s; p.d += .01; p.x += Math.sin(p.d) * .4; if (p.y > h) { p.y = -4; p.x = Math.random() * w; }
+      ctx.globalAlpha = .25 + p.r / 8; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 7); ctx.fill(); }
+    requestAnimationFrame(tick); }
+  size(); addEventListener("resize", size); requestAnimationFrame(tick);
+})();
+
+// ---- Confetti (brand colors) ----
+const cc = $("#confetti"), cx = cc.getContext("2d"); let bits = [], running = false;
+function burst(fx, fy) {
+  if (calm) return;
+  cc.width = innerWidth; cc.height = innerHeight;
+  const colors = ["#E0603F", "#E8913F", "#F2BE4A", "#F4EFE6", "#6F95E0"];
+  for (let i = 0; i < 120; i++) bits.push({ x: innerWidth * fx, y: innerHeight * fy, vx: (Math.random() - .5) * 14, vy: -Math.random() * 14 - 4,
+    r: 4 + Math.random() * 5, c: colors[i % colors.length], a: Math.random() * 6, life: 1 });
+  if (!running) { running = true; requestAnimationFrame(confetti); }
+}
+function confetti() {
+  cx.clearRect(0, 0, cc.width, cc.height);
+  bits = bits.filter((b) => b.life > 0);
+  for (const b of bits) { b.vy += .35; b.x += b.vx; b.y += b.vy; b.a += .2; b.life -= .008;
+    cx.globalAlpha = Math.max(0, b.life); cx.fillStyle = b.c; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillRect(-b.r, -b.r / 2, b.r * 2, b.r); cx.restore(); }
+  if (bits.length) requestAnimationFrame(confetti); else running = false;
+}
+
+// ---- Start (remembers the slide number in the address bar, e.g. #s4) ----
+const startAt = parseInt((location.hash.match(/^#s(\d+)$/) || [])[1], 10);
+show(startAt ? startAt - 1 : 0, true);
+</script>
+</body>
+</html>
