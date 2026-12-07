@@ -173,6 +173,15 @@ ul.cite a { font-size: 18px; color: var(--gold); overflow-wrap: anywhere; }
 #count { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 60px; text-align: right; }
 #notes-panel { position: fixed; left: 16px; right: 16px; bottom: 68px; max-height: 34vh; overflow: auto; background: rgba(10,13,25,.95); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; z-index: 45; font-size: 17px; line-height: 1.5; }
 #notes-panel b { color: var(--gold); }
+/* Download menu */
+#dl-menu { position: fixed; right: 16px; bottom: 68px; z-index: 46; background: rgba(10,13,25,.97); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: grid; gap: 4px; min-width: 260px; }
+#dl-menu a { color: var(--text); text-decoration: none; padding: 10px 14px; border-radius: 10px; display: grid; gap: 2px; }
+#dl-menu a:hover, #dl-menu a:focus-visible { background: var(--card); outline: none; }
+#dl-menu small { color: var(--muted); }
+/* Export mode (used only when making the PDF / PowerPoint images) */
+body.export #bar, body.export #snow, body.export #confetti { display: none !important; }
+body.export #viewport { inset: 0; }
+body.export .slide { border-radius: 0; box-shadow: none; }
 [hidden] { display: none !important; }
 @media (max-width: 600px) { #bar .hide-sm { display: none; } }
 @media (prefers-reduced-motion: reduce) {
@@ -430,7 +439,14 @@ ul.cite a { font-size: 18px; color: var(--gold); overflow-wrap: anywhere; }
   <span id="count"></span>
   <button class="ctl hide-sm" id="notes-btn">Notes (N)</button>
   <button class="ctl hide-sm" id="fs-btn">Full screen (F)</button>
+  <button class="ctl" id="dl-btn" aria-expanded="false" aria-controls="dl-menu">Download (D)</button>
 </nav>
+<!-- Download links. The files are made by layers-of-kindness/build_presentation.py -->
+<div id="dl-menu" hidden>
+  <a href="downloads/Layers-of-Kindness-Presentation.pdf" download>PDF<small>One page per slide, to print or share</small></a>
+  <a href="downloads/Layers-of-Kindness-Presentation.pptx" download>PowerPoint (.pptx)<small>With speaker notes; opens in Google Slides too</small></a>
+  <a href="downloads/Layers-of-Kindness-Presentation.html" download>Offline presentation (.html)<small>All animations; works with no internet</small></a>
+</div>
 
 <script src="qrcode.js"></script>
 <script>
@@ -554,6 +570,8 @@ document.addEventListener("keydown", (e) => {
   else if (k === "End") show(slides.length - 1, true);
   else if (k === "n" || k === "N") toggleNotes();
   else if (k === "f" || k === "F") toggleFull();
+  else if (k === "d" || k === "D") toggleDownloads();
+  else if (k === "Escape") { $("#dl-menu").hidden = true; $("#dl-btn").setAttribute("aria-expanded", "false"); }
 });
 // Swipe on phones/tablets
 let tx = null;
@@ -575,6 +593,15 @@ function toggleFull() {
 }
 $("#notes-btn").addEventListener("click", toggleNotes);
 $("#fs-btn").addEventListener("click", toggleFull);
+function toggleDownloads() {
+  const m = $("#dl-menu"); m.hidden = !m.hidden;
+  $("#dl-btn").setAttribute("aria-expanded", String(!m.hidden));
+}
+$("#dl-btn").addEventListener("click", toggleDownloads);
+
+// Export mode: open the deck with #export-s5 (etc.) to get one clean slide
+// with every part showing. The build script uses this to make the PDF/PPTX.
+if (/^#export/.test(location.hash)) document.body.classList.add("export");
 
 // ---- Scale the 1280x720 stage to fit the window ----
 function fit() {
@@ -614,7 +641,7 @@ function confetti() {
 }
 
 // ---- Start (remembers the slide number in the address bar, e.g. #s4) ----
-const startAt = parseInt((location.hash.match(/^#s(\d+)$/) || [])[1], 10);
+const startAt = parseInt((location.hash.match(/^#(?:export-)?s(\d+)$/) || [])[1], 10);
 show(startAt ? startAt - 1 : 0, true);
 </script>
 </body>
