@@ -6,7 +6,7 @@
 <title>Layers of Kindness Presentation</title>
 <link rel="icon" href="logo-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&family=Caveat:wght@600&display=swap">
 <!--
   =====================================================================
   LAYERS OF KINDNESS - INTERACTIVE PRESENTATION (COMA 105)
@@ -33,7 +33,7 @@
   --night: #141A2E; --stage: #1B2238; --card: #232B47; --line: #364066;
   --text: #F4EFE6; --muted: #B4BAC9;
   --red: #E0603F; --orange: #E8913F; --gold: #F2BE4A;
-  --display: "Fraunces", Georgia, serif; --body: "Inter", Arial, sans-serif;
+  --display: "Fraunces", Georgia, serif; --body: "Inter", Arial, sans-serif; --hand: "Caveat", "Segoe Print", cursive;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -129,6 +129,52 @@ p { margin: 0; }
 .j-dot { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 20px; background: var(--card); border: 4px solid var(--line); transition: background .4s, border-color .4s, color .4s; }
 .j-stop.shown .j-dot { background: var(--gold); border-color: var(--gold); color: #1B2238; }
 .j-stop h3 { font-size: 30px; } .j-stop p { font-size: 21px; color: var(--muted); line-height: 1.45; max-width: 320px; }
+
+/* Quiz */
+.opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 920px; }
+.opt { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 20px 26px; font-size: 30px; font-weight: 700; text-align: left; cursor: pointer; display: flex; gap: 16px; align-items: center; transition: transform .2s, border-color .2s, opacity .3s, background .3s; }
+.opt:hover { transform: translateY(-3px); border-color: var(--gold); }
+.opt .k { width: 40px; height: 40px; border-radius: 50%; background: var(--line); display: grid; place-items: center; font-size: 18px; flex: none; }
+.quiz.done .opt { opacity: .35; cursor: default; transform: none; }
+.quiz.done .opt.right { opacity: 1; background: color-mix(in srgb, var(--gold) 22%, var(--card)); border-color: var(--gold); }
+.quiz.done .opt.picked:not(.right) { opacity: .6; border-color: var(--red); }
+.reveal { display: flex; align-items: baseline; gap: 22px; }
+.reveal .big { font: 700 110px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+
+/* Layer-up game */
+.game { display: grid; grid-template-columns: 300px 1fr; gap: 34px; flex: 1; min-height: 0; max-height: 470px; }
+.figure-box { background: var(--card); border-radius: 18px; display: grid; place-items: center; position: relative; }
+.figure-box svg { width: 230px; height: auto; }
+.wear { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity .35s, transform .45s cubic-bezier(.2,.9,.3,1.4); }
+.wear.on { opacity: 1; transform: none; }
+.layer-count { position: absolute; top: 14px; left: 18px; font-weight: 700; color: var(--gold); font-size: 18px; }
+.items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-content: start; }
+.item { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; text-align: left; display: grid; gap: 6px; transition: border-color .2s, transform .2s, background .2s; }
+.item:hover { transform: translateY(-3px); border-color: var(--gold); }
+.item:focus-visible, .opt:focus-visible, .flip:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.item b { font-size: 19px; } .item .ico { font-size: 26px; line-height: 30px; height: 30px; }
+.item.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
+.fact { grid-column: 1 / -1; background: rgba(255,255,255,.05); border-left: 5px solid var(--gold); border-radius: 10px; padding: 16px 20px; font-size: 21px; line-height: 1.4; min-height: 90px; }
+
+/* Handwritten notes */
+.fan { display: flex; justify-content: center; gap: 34px; margin-top: 6px; }
+.paper { width: 330px; min-height: 240px; background: #FFFDF7; border-radius: 6px; padding: 32px 28px 24px; box-shadow: 0 20px 40px rgba(0,0,0,.4); position: relative; display: grid; gap: 10px; align-content: space-between; transform: rotate(var(--r)); }
+.paper::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: linear-gradient(90deg, var(--red) 33%, var(--orange) 33% 66%, var(--gold) 66%); border-radius: 6px 6px 0 0; }
+.paper .hand { font: 600 31px/1.25 var(--hand); color: #1F2A44; }
+.paper .sig { font: 600 25px var(--hand); color: #C8472D; text-align: right; }
+.slide.active .paper { animation: drop .7s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--i) * .25s + .2s); }
+@keyframes drop { from { opacity: 0; transform: translateY(-60px) rotate(0deg); } }
+
+/* Team flip cards */
+.team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; flex: 1; max-height: 400px; }
+.flip { perspective: 1000px; background: none; border: 0; padding: 0; cursor: pointer; }
+.flip-in { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.3,.8,.3,1); transform-style: preserve-3d; }
+.flip.on .flip-in { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 26px; display: grid; gap: 12px; align-content: center; justify-items: center; text-align: center; background: var(--card); }
+.face.back { transform: rotateY(180deg); background: linear-gradient(160deg, var(--red), var(--orange)); }
+.avatar { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 700 44px var(--display); background: var(--gold); color: #1B2238; }
+.face h3 { font-size: 26px; } .face p { font-size: 18px; line-height: 1.4; }
+.face small { color: var(--muted); font-size: 14px; }
 
 /* Clothing drive steps */
 .drive { display: grid; gap: 16px; }
@@ -260,7 +306,28 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Read the mission. Press Next to reveal each value: Warmth, Dignity, Kindness.</aside>
   </section>
 
-  <!-- 3. HOMELESSNESS IS CLOSE TO HOME -->
+  <!-- 3. QUIZ -->
+  <section class="slide" data-speaker="">
+    <p class="eyebrow">02 / The need</p>
+    <h2>Quick question: on one night last January, how many people in Detroit had no home?</h2>
+    <div class="quiz" id="quiz">
+      <div class="opts">
+        <button class="opt" data-v="500"><span class="k">1</span>About 500</button>
+        <button class="opt" data-v="1000"><span class="k">2</span>About 1,000</button>
+        <button class="opt right" data-v="1900"><span class="k">3</span>About 1,900</button>
+        <button class="opt" data-v="5000"><span class="k">4</span>About 5,000</button>
+      </div>
+    </div>
+    <div class="reveal" id="quiz-reveal" hidden>
+      <span class="big" data-count="totalPeople">0</span>
+      <p class="lead">people, counted on January 28, 2026.</p>
+    </div>
+    <p class="muted" id="quiz-hint">Ask the audience to vote with their hands, then click an answer (or press 1-4).</p>
+    <footer class="foot"><span>Source: <span data-info="pitSource"></span></span><span class="pg"></span></footer>
+    <aside class="notes">Ask the class to raise hands for each option, then click the answer. The real number counts up. Pause, then move to the next slide for the full breakdown.</aside>
+  </section>
+
+  <!-- 4. HOMELESSNESS IS CLOSE TO HOME -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">02 / The need</p>
     <h2>Homelessness is close to home</h2>
@@ -273,7 +340,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Let each number finish counting before you talk about it.</aside>
   </section>
 
-  <!-- 4. DETROIT WINTERS -->
+  <!-- 5. DETROIT WINTERS -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">02 / The need</p>
     <h2>Detroit winters make clothing essential</h2>
@@ -292,7 +359,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">The temperature counts down to 19.2 degrees. Press Next to reveal each point on the right.</aside>
   </section>
 
-  <!-- 5. WHAT WE NEED -->
+  <!-- 6. WHAT WE NEED -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">02 / The need</p>
     <h2>What we need this winter</h2>
@@ -305,7 +372,39 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next to reveal each card.</aside>
   </section>
 
-  <!-- 6. HOW A DONATION BECOMES SUPPORT -->
+  <!-- 7. LAYER UP GAME -->
+  <section class="slide" data-speaker="">
+    <p class="eyebrow">02 / The need</p>
+    <h2 style="font-size:46px">Let's layer up: what does one person need?</h2>
+    <div class="game">
+      <div class="figure-box">
+        <span class="layer-count" id="layer-count">0 / 8 layers</span>
+        <svg viewBox="0 0 200 320" aria-label="A person getting dressed in winter layers">
+          <g class="wear" data-w="blankets"><path d="M30 120 Q100 96 170 120 L176 236 Q100 252 24 236 Z" fill="#7C5CC4" opacity=".82"/><path d="M30 150 Q100 128 172 150" stroke="#F4EFE6" stroke-width="3" fill="none" opacity=".6"/></g>
+          <circle cx="100" cy="52" r="26" fill="#E9C9A8"/>
+          <rect x="70" y="80" width="60" height="110" rx="20" fill="#5B6481"/>
+          <rect x="44" y="86" width="22" height="90" rx="11" fill="#5B6481"/>
+          <rect x="134" y="86" width="22" height="90" rx="11" fill="#5B6481"/>
+          <rect x="74" y="186" width="22" height="100" rx="10" fill="#4A5270"/>
+          <rect x="104" y="186" width="22" height="100" rx="10" fill="#4A5270"/>
+          <g class="wear" data-w="thermals"><rect x="72" y="84" width="56" height="104" rx="18" fill="#9AA6C8"/><rect x="76" y="188" width="18" height="92" rx="8" fill="#9AA6C8"/><rect x="106" y="188" width="18" height="92" rx="8" fill="#9AA6C8"/></g>
+          <g class="wear" data-w="coats"><path d="M64 84 Q100 72 136 84 L142 200 L58 200 Z" fill="#E0603F"/><rect x="40" y="86" width="28" height="96" rx="13" fill="#E0603F"/><rect x="132" y="86" width="28" height="96" rx="13" fill="#E0603F"/><line x1="100" y1="80" x2="100" y2="200" stroke="#9B3A23" stroke-width="3"/></g>
+          <g class="wear" data-w="scarves"><rect x="74" y="74" width="52" height="16" rx="8" fill="#F2BE4A"/><rect x="104" y="82" width="14" height="44" rx="6" fill="#F2BE4A"/></g>
+          <g class="wear" data-w="hats"><path d="M72 46 Q100 6 128 46 Z" fill="#6F95E0"/><rect x="70" y="40" width="60" height="12" rx="6" fill="#4A72C0"/><circle cx="100" cy="14" r="8" fill="#F4EFE6"/></g>
+          <g class="wear" data-w="gloves"><circle cx="54" cy="184" r="13" fill="#E8913F"/><circle cx="146" cy="184" r="13" fill="#E8913F"/></g>
+          <g class="wear" data-w="socks"><rect x="74" y="266" width="22" height="20" rx="6" fill="#F4EFE6"/><rect x="104" y="266" width="22" height="20" rx="6" fill="#F4EFE6"/></g>
+          <g class="wear" data-w="boots"><path d="M70 272 h28 v26 h-38 q0 -10 10 -10 z" fill="#3B2A22"/><path d="M102 272 h28 v16 q10 0 10 10 h-38 z" fill="#3B2A22"/></g>
+        </svg>
+      </div>
+      <div class="items" id="items">
+        <p class="fact" id="fact">Click each item to add a layer. These are the 8 categories on our website.</p>
+      </div>
+    </div>
+    <footer class="foot"><span>Sources: CDC, Preventing Hypothermia; Noah at Central; Pope Francis Center</span><span class="pg"></span></footer>
+    <aside class="notes">Invite a classmate to pick items, or click them yourself, and read each fact out loud. When all 8 layers are on, confetti pops.</aside>
+  </section>
+
+  <!-- 8. HOW A DONATION BECOMES SUPPORT -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">03 / Our solution</p>
     <h2>How a donation becomes support</h2>
@@ -321,7 +420,21 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next to reveal each step; the heart travels along the line to show the donation moving.</aside>
   </section>
 
-  <!-- 7. WHERE DONATIONS WOULD GO -->
+  <!-- 9. HANDWRITTEN NOTES -->
+  <section class="slide" data-speaker="">
+    <p class="eyebrow">03 / Our solution</p>
+    <h2>A note in every item</h2>
+    <div class="fan">
+      <div class="paper" style="--r:-4deg;--i:0"><p class="hand">Stay warm out there. Someone in Detroit is rooting for you.</p><p class="sig">— a neighbor</p></div>
+      <div class="paper" style="--r:2deg;--i:1"><p class="hand">You matter, and this city is better with you in it.</p><p class="sig">— a neighbor</p></div>
+      <div class="paper" style="--r:-1deg;--i:2"><p class="hand">From one Detroiter to another: we look out for each other here.</p><p class="sig">— a neighbor</p></div>
+    </div>
+    <p class="muted" style="font-size:20px;text-align:center">Examples of the short, kind personal notes donors write when they pledge.</p>
+    <footer class="foot"><span>Layers of Kindness / Fictional class project</span><span class="pg"></span></footer>
+    <aside class="notes">These are example notes. Every note is reviewed before it is packed with an item.</aside>
+  </section>
+
+  <!-- 10. WHERE DONATIONS WOULD GO -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">03 / Our solution</p>
     <h2>Where donations would go</h2>
@@ -334,7 +447,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next to reveal each card. DRMM is Detroit Rescue Mission Ministries.</aside>
   </section>
 
-  <!-- 8. WINTER 2026 GOAL -->
+  <!-- 11. WINTER 2026 GOAL -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">03 / Our solution</p>
     <h2>Our winter 2026 goal</h2>
@@ -347,7 +460,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">The numbers count up when the slide opens.</aside>
   </section>
 
-  <!-- 9. HOST A CLOTHING DRIVE -->
+  <!-- 12. HOST A CLOTHING DRIVE -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">03 / Our solution</p>
     <h2>Host a clothing drive</h2>
@@ -362,7 +475,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next to reveal each step, then the clothing-only reminder.</aside>
   </section>
 
-  <!-- 10. GIVE WHAT YOU CAN -->
+  <!-- 13. GIVE WHAT YOU CAN -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">04 / The invitation</p>
     <h2>Give what you can</h2>
@@ -375,7 +488,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next to reveal each card.</aside>
   </section>
 
-  <!-- 11. WEBSITE + QR -->
+  <!-- 14. WEBSITE + QR -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">04 / The invitation</p>
     <h2>Our website: Wall of Warmth</h2>
@@ -395,7 +508,21 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Give the class time to scan. The two buttons open the website in a new tab if you want to show the Wall of Warmth live.</aside>
   </section>
 
-  <!-- 12. EVERY LAYER MAKES A DIFFERENCE -->
+  <!-- 15. TEAM -->
+  <section class="slide" data-speaker="">
+    <p class="eyebrow">04 / The invitation</p>
+    <h2>Our team <span class="muted" style="font-size:24px;font-family:var(--body)">(click a card)</span></h2>
+    <div class="team">
+      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">L</div><h3>Lenny Merro</h3><small>Click to flip</small></div><div class="face back"><h3>Project Overlook</h3><p>Kept the project on track and formatted the presentation.</p></div></div></button>
+      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">O</div><h3>Oliver Wiest</h3><small>Click to flip</small></div><div class="face back"><h3>Research</h3><p>Presentation info and compiling our sources.</p></div></div></button>
+      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">L</div><h3>Lamar Gentry Jr.</h3><small>Click to flip</small></div><div class="face back"><h3>Essay Writer</h3><p>Wrote and submitted our group essay.</p></div></div></button>
+      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">D</div><h3>Dario Brahimaj</h3><small>Click to flip</small></div><div class="face back"><h3>Website &amp; Design</h3><p>Built the website and designed the presentation.</p></div></div></button>
+    </div>
+    <footer class="foot"><span>Layers of Kindness / Fictional class project</span><span class="pg"></span></footer>
+    <aside class="notes">Each person flips their own card and says one sentence about their part.</aside>
+  </section>
+
+  <!-- 16. EVERY LAYER MAKES A DIFFERENCE -->
   <section class="slide" data-speaker="" data-enter="party">
     <p class="eyebrow">04 / The invitation</p>
     <h2 style="font-size:44px">Every layer makes a difference.</h2>
@@ -411,7 +538,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next for each line. Confetti plays when "Thank you" appears.</aside>
   </section>
 
-  <!-- 13. WORKS CITED 1/2 -->
+  <!-- 17. WORKS CITED 1/2 -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">Research / References</p>
     <h2>Works cited 1/2</h2>
@@ -420,7 +547,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Not part of the timed speech.</aside>
   </section>
 
-  <!-- 14. WORKS CITED 2/2 -->
+  <!-- 18. WORKS CITED 2/2 -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">Research / References</p>
     <h2>Works cited 2/2</h2>
@@ -465,7 +592,7 @@ const INFO = {
   goalItems: 500,
   categories: 8,
   notesPerItem: 1,
-  // Works cited: [title, link]. The first 5 go on slide 13, the rest on slide 14.
+  // Works cited: [title, link]. The first 5 go on the first works-cited slide, the rest on the second.
   sources: [
     ["Centers for Disease Control and Prevention. “Preventing Hypothermia.”", "https://www.cdc.gov/winter-weather/prevention/"],
     ["Detroit Rescue Mission Ministries. “Support Services.”", "https://drmm.org/services/support-services/"],
@@ -478,6 +605,18 @@ const INFO = {
     ["Layers of Kindness. Student nonprofit project website.", "https://studentsuccessplanner-docs.vercel.app/#wall"],
   ],
 };
+
+// The 8 items in the "Layer up" game: [key, label, emoji, why it matters]
+const LAYERS = [
+  ["thermals", "Warm layers", "👕", "A base layer traps body heat. The CDC recommends dressing in warm layers."],
+  ["coats", "Coat", "🧥", "Blocks wind, snow and rain. Water-resistant coats are best. Adult M–3XL needed most."],
+  ["scarves", "Scarf", "🧣", "Protects the face and neck from the wind."],
+  ["hats", "Hat", "🧢", "Covers the head and ears, which lose heat fast in the cold."],
+  ["gloves", "Gloves", "🧤", "Fingers are among the first places frostbite sets in."],
+  ["socks", "Socks", "🧦", "Dry feet stay warmer. Socks must be new."],
+  ["boots", "Boots", "🥾", "Water-resistant boots keep feet dry in Detroit slush."],
+  ["blankets", "Blanket", "🛏️", "Extra warmth for long, cold nights."],
+];
 
 // =====================================================================
 // Below here is the code that runs the presentation.
@@ -526,6 +665,39 @@ function countUp(node, dur = 1500) {
   requestAnimationFrame(step);
 }
 
+// ---- Quiz ----
+const quiz = $("#quiz");
+function answer(btn) {
+  if (quiz.classList.contains("done")) return;
+  btn.classList.add("picked"); quiz.classList.add("done");
+  $("#quiz-hint").hidden = true; $("#quiz-reveal").hidden = false;
+  countUp($("#quiz-reveal [data-count]"), 1800);
+  if (btn.classList.contains("right")) burst(0.5, 0.45);
+}
+$$(".opt", quiz).forEach((b) => b.addEventListener("click", () => answer(b)));
+
+// ---- Layer-up game ----
+const items = $("#items"), fact = $("#fact");
+LAYERS.forEach(([key, label, emo, why]) => {
+  const b = document.createElement("button"); b.className = "item";
+  const i = document.createElement("span"); i.className = "ico"; i.textContent = emo;
+  const t = document.createElement("b"); t.textContent = label;
+  b.append(i, t);
+  b.addEventListener("click", () => {
+    const on = !b.classList.contains("on");
+    b.classList.toggle("on", on);
+    $(`.wear[data-w="${key}"]`).classList.toggle("on", on);
+    fact.textContent = on ? label + ": " + why : "Click each item to add a layer. These are the 8 categories on our website.";
+    const n = $$(".item.on").length;
+    $("#layer-count").textContent = n + " / " + LAYERS.length + " layers";
+    if (n === LAYERS.length) { fact.textContent = "Fully layered! That's what one donation package can do."; burst(0.3, 0.5); }
+  });
+  items.insertBefore(b, fact);
+});
+
+// ---- Team flip cards ----
+$$(".flip").forEach((f) => f.addEventListener("click", () => f.classList.toggle("on")));
+
 // ---- Journey: the heart follows the revealed steps ----
 function updateJourney(slide) {
   const j = $("#journey", slide); if (!j) return;
@@ -542,7 +714,7 @@ function show(i, fromBack = false) {
   // Coming back: show all builds. Going forward: start hidden.
   $$(".step", s).forEach((st) => st.classList.toggle("shown", fromBack || calm));
   updateJourney(s);
-  $$("[data-count]", s).forEach((n) => countUp(n));
+  $$("[data-count]", s).forEach((n) => { if (!n.closest("#quiz-reveal")) countUp(n); });
   $("#progress span").style.width = ((i + 1) / slides.length * 100) + "%";
   $("#count").textContent = (i + 1) + " / " + slides.length;
   try { history.replaceState(null, "", "#s" + (i + 1)); } catch (e) {}
@@ -571,6 +743,7 @@ document.addEventListener("keydown", (e) => {
   else if (k === "n" || k === "N") toggleNotes();
   else if (k === "f" || k === "F") toggleFull();
   else if (k === "d" || k === "D") toggleDownloads();
+  else if (/^[1-4]$/.test(k) && slides[current].contains(quiz)) answer($$(".opt", quiz)[+k - 1]);
   else if (k === "Escape") { $("#dl-menu").hidden = true; $("#dl-btn").setAttribute("aria-expanded", "false"); }
 });
 // Swipe on phones/tablets
@@ -638,6 +811,12 @@ function confetti() {
   for (const b of bits) { b.vy += .35; b.x += b.vx; b.y += b.vy; b.a += .2; b.life -= .008;
     cx.globalAlpha = Math.max(0, b.life); cx.fillStyle = b.c; cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillRect(-b.r, -b.r / 2, b.r * 2, b.r); cx.restore(); }
   if (bits.length) requestAnimationFrame(confetti); else running = false;
+}
+
+// In export mode, show finished states for the handouts.
+if (document.body.classList.contains("export")) {
+  answer($(".opt.right", quiz));
+  $$(".item").forEach((b) => b.click());
 }
 
 // ---- Start (remembers the slide number in the address bar, e.g. #s4) ----
