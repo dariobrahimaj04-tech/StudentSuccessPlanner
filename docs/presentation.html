@@ -6,7 +6,7 @@
 <title>Layers of Kindness Presentation</title>
 <link rel="icon" href="logo-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap">
 <!--
   =====================================================================
   LAYERS OF KINDNESS - INTERACTIVE PRESENTATION (COMA 105)
@@ -33,7 +33,7 @@
   --night: #141A2E; --stage: #1B2238; --card: #232B47; --line: #364066;
   --text: #F4EFE6; --muted: #B4BAC9;
   --red: #E0603F; --orange: #E8913F; --gold: #F2BE4A;
-  --display: "Fraunces", Georgia, serif; --body: "Inter", Arial, sans-serif; --hand: "Caveat", "Segoe Print", cursive;
+  --display: "Fraunces", Georgia, serif; --body: "Inter", Arial, sans-serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -134,6 +134,7 @@ p { margin: 0; }
 .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 920px; }
 .opt { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 20px 26px; font-size: 30px; font-weight: 700; text-align: left; cursor: pointer; display: flex; gap: 16px; align-items: center; transition: transform .2s, border-color .2s, opacity .3s, background .3s; }
 .opt:hover { transform: translateY(-3px); border-color: var(--gold); }
+.opt:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .opt .k { width: 40px; height: 40px; border-radius: 50%; background: var(--line); display: grid; place-items: center; font-size: 18px; flex: none; }
 .quiz.done .opt { opacity: .35; cursor: default; transform: none; }
 .quiz.done .opt.right { opacity: 1; background: color-mix(in srgb, var(--gold) 22%, var(--card)); border-color: var(--gold); }
@@ -151,30 +152,10 @@ p { margin: 0; }
 .items { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-content: start; }
 .item { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; text-align: left; display: grid; gap: 6px; transition: border-color .2s, transform .2s, background .2s; }
 .item:hover { transform: translateY(-3px); border-color: var(--gold); }
-.item:focus-visible, .opt:focus-visible, .flip:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.item:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .item b { font-size: 19px; } .item .ico { font-size: 26px; line-height: 30px; height: 30px; }
 .item.on { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, var(--card)); }
 .fact { grid-column: 1 / -1; background: rgba(255,255,255,.05); border-left: 5px solid var(--gold); border-radius: 10px; padding: 16px 20px; font-size: 21px; line-height: 1.4; min-height: 90px; }
-
-/* Handwritten notes */
-.fan { display: flex; justify-content: center; gap: 34px; margin-top: 6px; }
-.paper { width: 330px; min-height: 240px; background: #FFFDF7; border-radius: 6px; padding: 32px 28px 24px; box-shadow: 0 20px 40px rgba(0,0,0,.4); position: relative; display: grid; gap: 10px; align-content: space-between; transform: rotate(var(--r)); }
-.paper::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: linear-gradient(90deg, var(--red) 33%, var(--orange) 33% 66%, var(--gold) 66%); border-radius: 6px 6px 0 0; }
-.paper .hand { font: 600 31px/1.25 var(--hand); color: #1F2A44; }
-.paper .sig { font: 600 25px var(--hand); color: #C8472D; text-align: right; }
-.slide.active .paper { animation: drop .7s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--i) * .25s + .2s); }
-@keyframes drop { from { opacity: 0; transform: translateY(-60px) rotate(0deg); } }
-
-/* Team flip cards */
-.team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; flex: 1; max-height: 400px; }
-.flip { perspective: 1000px; background: none; border: 0; padding: 0; cursor: pointer; }
-.flip-in { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.3,.8,.3,1); transform-style: preserve-3d; }
-.flip.on .flip-in { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 18px; padding: 26px; display: grid; gap: 12px; align-content: center; justify-items: center; text-align: center; background: var(--card); }
-.face.back { transform: rotateY(180deg); background: linear-gradient(160deg, var(--red), var(--orange)); }
-.avatar { width: 96px; height: 96px; border-radius: 50%; display: grid; place-items: center; font: 700 44px var(--display); background: var(--gold); color: #1B2238; }
-.face h3 { font-size: 26px; } .face p { font-size: 18px; line-height: 1.4; }
-.face small { color: var(--muted); font-size: 14px; }
 
 /* Clothing drive steps */
 .drive { display: grid; gap: 16px; }
@@ -420,21 +401,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next to reveal each step; the heart travels along the line to show the donation moving.</aside>
   </section>
 
-  <!-- 9. HANDWRITTEN NOTES -->
-  <section class="slide" data-speaker="">
-    <p class="eyebrow">03 / Our solution</p>
-    <h2>A note in every item</h2>
-    <div class="fan">
-      <div class="paper" style="--r:-4deg;--i:0"><p class="hand">Stay warm out there. Someone in Detroit is rooting for you.</p><p class="sig">— a neighbor</p></div>
-      <div class="paper" style="--r:2deg;--i:1"><p class="hand">You matter, and this city is better with you in it.</p><p class="sig">— a neighbor</p></div>
-      <div class="paper" style="--r:-1deg;--i:2"><p class="hand">From one Detroiter to another: we look out for each other here.</p><p class="sig">— a neighbor</p></div>
-    </div>
-    <p class="muted" style="font-size:20px;text-align:center">Examples of the short, kind personal notes donors write when they pledge.</p>
-    <footer class="foot"><span>Layers of Kindness / Fictional class project</span><span class="pg"></span></footer>
-    <aside class="notes">These are example notes. Every note is reviewed before it is packed with an item.</aside>
-  </section>
-
-  <!-- 10. WHERE DONATIONS WOULD GO -->
+  <!-- 9. WHERE DONATIONS WOULD GO -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">03 / Our solution</p>
     <h2>Where donations would go</h2>
@@ -447,7 +414,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next to reveal each card. DRMM is Detroit Rescue Mission Ministries.</aside>
   </section>
 
-  <!-- 11. WINTER 2026 GOAL -->
+  <!-- 10. WINTER 2026 GOAL -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">03 / Our solution</p>
     <h2>Our winter 2026 goal</h2>
@@ -460,7 +427,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">The numbers count up when the slide opens.</aside>
   </section>
 
-  <!-- 12. HOST A CLOTHING DRIVE -->
+  <!-- 11. HOST A CLOTHING DRIVE -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">03 / Our solution</p>
     <h2>Host a clothing drive</h2>
@@ -475,7 +442,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next to reveal each step, then the clothing-only reminder.</aside>
   </section>
 
-  <!-- 13. GIVE WHAT YOU CAN -->
+  <!-- 12. GIVE WHAT YOU CAN -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">04 / The invitation</p>
     <h2>Give what you can</h2>
@@ -488,7 +455,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next to reveal each card.</aside>
   </section>
 
-  <!-- 14. WEBSITE + QR -->
+  <!-- 13. WEBSITE + QR -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">04 / The invitation</p>
     <h2>Our website: Wall of Warmth</h2>
@@ -508,21 +475,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Give the class time to scan. The two buttons open the website in a new tab if you want to show the Wall of Warmth live.</aside>
   </section>
 
-  <!-- 15. TEAM -->
-  <section class="slide" data-speaker="">
-    <p class="eyebrow">04 / The invitation</p>
-    <h2>Our team <span class="muted" style="font-size:24px;font-family:var(--body)">(click a card)</span></h2>
-    <div class="team">
-      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">L</div><h3>Lenny Merro</h3><small>Click to flip</small></div><div class="face back"><h3>Project Overlook</h3><p>Kept the project on track and formatted the presentation.</p></div></div></button>
-      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">O</div><h3>Oliver Wiest</h3><small>Click to flip</small></div><div class="face back"><h3>Research</h3><p>Presentation info and compiling our sources.</p></div></div></button>
-      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">L</div><h3>Lamar Gentry Jr.</h3><small>Click to flip</small></div><div class="face back"><h3>Essay Writer</h3><p>Wrote and submitted our group essay.</p></div></div></button>
-      <button class="flip"><div class="flip-in"><div class="face"><div class="avatar">D</div><h3>Dario Brahimaj</h3><small>Click to flip</small></div><div class="face back"><h3>Website &amp; Design</h3><p>Built the website and designed the presentation.</p></div></div></button>
-    </div>
-    <footer class="foot"><span>Layers of Kindness / Fictional class project</span><span class="pg"></span></footer>
-    <aside class="notes">Each person flips their own card and says one sentence about their part.</aside>
-  </section>
-
-  <!-- 16. EVERY LAYER MAKES A DIFFERENCE -->
+  <!-- 14. EVERY LAYER MAKES A DIFFERENCE -->
   <section class="slide" data-speaker="" data-enter="party">
     <p class="eyebrow">04 / The invitation</p>
     <h2 style="font-size:44px">Every layer makes a difference.</h2>
@@ -538,7 +491,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Press Next for each line. Confetti plays when "Thank you" appears.</aside>
   </section>
 
-  <!-- 17. WORKS CITED 1/2 -->
+  <!-- 15. WORKS CITED 1/2 -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">Research / References</p>
     <h2>Works cited 1/2</h2>
@@ -547,7 +500,7 @@ body.export .slide { border-radius: 0; box-shadow: none; }
     <aside class="notes">Not part of the timed speech.</aside>
   </section>
 
-  <!-- 18. WORKS CITED 2/2 -->
+  <!-- 16. WORKS CITED 2/2 -->
   <section class="slide" data-speaker="">
     <p class="eyebrow">Research / References</p>
     <h2>Works cited 2/2</h2>
@@ -695,9 +648,6 @@ LAYERS.forEach(([key, label, emo, why]) => {
   items.insertBefore(b, fact);
 });
 
-// ---- Team flip cards ----
-$$(".flip").forEach((f) => f.addEventListener("click", () => f.classList.toggle("on")));
-
 // ---- Journey: the heart follows the revealed steps ----
 function updateJourney(slide) {
   const j = $("#journey", slide); if (!j) return;
@@ -813,7 +763,7 @@ function confetti() {
   if (bits.length) requestAnimationFrame(confetti); else running = false;
 }
 
-// In export mode, show finished states for the handouts.
+// In export mode (PDF/PowerPoint), show the quiz answer and the fully dressed person.
 if (document.body.classList.contains("export")) {
   answer($(".opt.right", quiz));
   $$(".item").forEach((b) => b.click());
